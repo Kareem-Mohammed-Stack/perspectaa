@@ -1,0 +1,328 @@
+{% comment %}
+  Bundle Cross-Sell Card for Cart Drawer
+  Renders directly underneath "DIY Fantasy K-Pop Charm Bracelet Kit"
+  Matches the exact visual aesthetic from the user reference screenshot.
+{% endcomment %}
+
+{%- assign companion_in_cart = false -%}
+{%- assign stitch_bundle_id = 46051100393651 -%}
+{%- assign pooh_bundle_id = 46051100426419 -%}
+{%- assign gift_bundle = all_products['complete-the-gift'] -%}
+{%- if gift_bundle != blank -%}
+  {%- for variant in gift_bundle.variants -%}
+    {%- assign option_down = variant.title | downcase -%}
+    {%- if option_down contains 'stitch' -%}
+      {%- assign stitch_bundle_id = variant.id -%}
+    {%- elsif option_down contains 'pooh' -%}
+      {%- assign pooh_bundle_id = variant.id -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- for ci in cart.items -%}
+  {%- if ci.product.handle == 'storybook-favourites-advent-calendar' or ci.product.handle == 'complete-the-gift' or ci.variant_id == 46051099443379 or ci.variant_id == 46051099476147 or ci.variant_id == stitch_bundle_id or ci.variant_id == pooh_bundle_id -%}
+    {%- assign companion_in_cart = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- unless companion_in_cart -%}
+  <div
+    class="cart-drawer-kpop-bundle"
+    id="CartDrawerKpopBundle-{{ item.index | plus: 1 }}"
+    data-kit-key="{{ item.key }}"
+  >
+    <!-- Card Heading -->
+    <div class="cdkb-header">People usually buy these two together</div>
+
+    <!-- Images + Details Row -->
+    <div class="cdkb-row">
+      <div class="cdkb-images-combo">
+        <div class="cdkb-thumb-box">
+          <img
+            src="{{ item.image | image_url: width: 120 }}"
+            alt="{{ item.product.title | escape }}"
+            class="cdkb-thumb"
+            width="56"
+            height="56"
+            loading="lazy"
+          >
+        </div>
+
+        <span class="cdkb-plus">+</span>
+
+        <div class="cdkb-thumb-box">
+          <img
+            id="CdkbCompanionThumb-{{ item.index | plus: 1 }}"
+            src="https://cdn.shopify.com/s/files/1/0758/3013/2915/files/product-2-lavendar.jpg?v=1789661112"
+            alt="Storybook Favourites Advent Calendar"
+            class="cdkb-thumb"
+            width="56"
+            height="56"
+            loading="lazy"
+          >
+        </div>
+      </div>
+
+      <div class="cdkb-details">
+        <div class="cdkb-title">Charm kit + storybook calendar</div>
+        <div class="cdkb-price">{% if gift_bundle != blank %}{{ gift_bundle.price | money }}{% else %}$49.99{% endif %}</div>
+      </div>
+    </div>
+
+    <!-- Variant Chips (Stitch / Pooh) — Complete the Gift bundle variants -->
+    <div class="cdkb-variants">
+      <button
+        type="button"
+        class="cdkb-chip is-active"
+        data-variant-id="{{ stitch_bundle_id }}"
+        data-title="Stitch"
+        data-img="https://cdn.shopify.com/s/files/1/0758/3013/2915/files/product-2-lavendar.jpg?v=1789661112"
+      >
+        Stitch
+      </button>
+      <button
+        type="button"
+        class="cdkb-chip"
+        data-variant-id="{{ pooh_bundle_id }}"
+        data-title="Pooh"
+        data-img="https://cdn.shopify.com/s/files/1/0758/3013/2915/files/proudct-2-white.jpg?v=1789661113"
+      >
+        Pooh
+      </button>
+    </div>
+
+    <!-- Action Button -->
+    <button type="button" class="cdkb-btn" id="CdkbAddBtn-{{ item.index | plus: 1 }}">
+      <span class="cdkb-btn-text">ADD BOTH TO CART</span>
+      <span class="cdkb-btn-loader" style="display:none;">
+        <svg class="cdkb-spinner" viewBox="0 0 50 50">
+          <circle class="cdkb-spinner-path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <style>
+    /* Scoped Table Row / Cell styles */
+    .cart-drawer-kpop-bundle-tr {
+      display: table-row;
+      width: 100%;
+    }
+    .cart-drawer-kpop-bundle-td {
+      display: table-cell;
+      width: 100%;
+      padding: 0 0 1.2rem 0 !important;
+      border: none !important;
+    }
+    @media screen and (max-width: 749px) {
+      .cart-drawer-kpop-bundle-tr {
+        display: block !important;
+        width: 100% !important;
+      }
+      .cart-drawer-kpop-bundle-td {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 0 1.2rem 0 !important;
+      }
+    }
+
+    /* Bundle Card Container */
+    .cart-drawer-kpop-bundle {
+      background: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 10px 0 12px 0;
+      box-sizing: border-box;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .cart-drawer-kpop-bundle * {
+      box-sizing: border-box;
+    }
+
+    /* Heading */
+    .cdkb-header {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 12px;
+      line-height: 1.3;
+      text-align: left;
+      letter-spacing: 0.01em;
+    }
+
+    /* Images + Title/Price Row */
+    .cdkb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cdkb-images-combo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cdkb-thumb-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cdkb-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cdkb-plus {
+      font-size: 18px;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .cdkb-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cdkb-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111111;
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    .cdkb-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111111;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    /* Variant Chips */
+    .cdkb-variants {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .cdkb-chip {
+      background: #ffffff;
+      color: #111111;
+      border: 1.5px solid #d1d5db;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+      line-height: 1.3;
+    }
+
+    .cdkb-chip:hover {
+      border-color: #111111;
+    }
+
+    .cdkb-chip.is-active {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    /* ADD BOTH TO CART Button */
+    .cdkb-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 48px;
+      background: #000000;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      box-shadow: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      user-select: none;
+    }
+
+    .cdkb-btn:hover:not([disabled]) {
+      background: #222222;
+      transform: translateY(-1px);
+    }
+
+    .cdkb-btn:active:not([disabled]) {
+      background: #000000;
+      transform: translateY(1px);
+    }
+
+    .cdkb-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Spinner */
+    .cdkb-spinner {
+      animation: cdkb-rotate 1.5s linear infinite;
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .cdkb-spinner-path {
+      stroke: #ffffff;
+      stroke-linecap: round;
+      animation: cdkb-dash 1.2s ease-in-out infinite;
+    }
+
+    @keyframes cdkb-rotate {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes cdkb-dash {
+      0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+      }
+      100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+      }
+    }
+  </style>
+{%- endunless -%}

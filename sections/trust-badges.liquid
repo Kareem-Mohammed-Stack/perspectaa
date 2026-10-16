@@ -1,0 +1,484 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .trust-badges-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color | default: '#f8fafc' }};
+    background-image: {{ section.settings.background_gradient }};
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trust-badges-container {
+    max-width: {{ section.settings.content_width | default: 1320 }}px;
+    margin: 0 auto;
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .trust-badges-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    .trust-badges-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .trust-badges-grid {
+      grid-template-columns: repeat({{ section.settings.feature_row | default: 4 }}, 1fr);
+      gap: 20px;
+    }
+  }
+
+  .trust-badge-card {
+    background: {{ section.settings.feature_bg | default: '#ffffff' }};
+    border: 1px solid {{ section.settings.feature_border_color | default: 'rgba(0, 64, 255, 0.08)' }};
+    border-radius: {{ section.settings.feature_radius | default: 20 }}px;
+    padding: clamp(1.25rem, 2vw, 1.85rem) clamp(1rem, 1.5vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trust-badge-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 64, 255, 0.28);
+    box-shadow: 0 16px 36px -8px rgba(0, 64, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.03);
+    background: #ffffff;
+  }
+
+  /* Icon Container with soft gradient & glow */
+  .trust-badge-icon-box {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 64, 255, 0.07) 0%, rgba(96, 165, 250, 0.15) 100%);
+    border: 1px solid rgba(0, 64, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+  }
+
+  .trust-badge-card:hover .trust-badge-icon-box {
+    transform: scale(1.1) rotate(2deg);
+    background: linear-gradient(135deg, rgba(0, 64, 255, 0.12) 0%, rgba(96, 165, 250, 0.22) 100%);
+  }
+
+  .trust-badge-icon-box svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+    color: {{ section.settings.feature_icon_color | default: '#0040FF' }};
+  }
+
+  {%- if section.settings.minimal_layout -%}
+    .trust-badge-card {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0.4rem 1rem;
+    }
+
+    .trust-badge-card:hover {
+      transform: none;
+      border-color: transparent;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .trust-badge-icon-box {
+      width: auto;
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 0;
+      background: none;
+      border: 0;
+      margin-bottom: 1.2rem;
+    }
+
+    .trust-badge-card:hover .trust-badge-icon-box {
+      transform: none;
+      background: none;
+    }
+
+    .trust-badge-icon-box svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .trust-badge-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .trust-badge-desc {
+      font-size: 1.3rem;
+      line-height: 1.4;
+    }
+
+    @media screen and (min-width: 750px) {
+      .trust-badges-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2.4rem;
+      }
+    }
+  {%- endif -%}
+
+  .trust-badge-icon-box img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  /* Title & Subtitle */
+  .trust-badge-title {
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 800;
+    color: {{ section.settings.feature_heading_color | default: '#0f172a' }};
+    line-height: 1.3;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.015em;
+  }
+
+  .trust-badge-title * {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  .trust-badge-desc {
+    font-size: clamp(12px, 0.95vw, 13.5px);
+    line-height: 1.5;
+    color: {{ section.settings.feature_text_color | default: '#64748b' }};
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .trust-badge-desc * {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .trust-badge-card {
+      padding: 1.25rem 0.85rem;
+      border-radius: 16px;
+    }
+    .trust-badge-icon-box {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      border-radius: 14px;
+      margin-bottom: 0.75rem;
+    }
+    .trust-badge-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+{%- endstyle -%}
+
+<!-- Modern SVGs -->
+{%- capture icon_delivery -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect>
+    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+  </svg>
+{%- endcapture -%}
+
+{%- capture icon_guarantee -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <polyline points="9 12 11 14 15 10"></polyline>
+  </svg>
+{%- endcapture -%}
+
+{%- capture icon_returns -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+    <path d="M12 8v4l3 3"></path>
+  </svg>
+{%- endcapture -%}
+
+{%- capture icon_box -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 8.5 12 13 3 8.5"></path>
+    <path d="M12 3 21 8.5v7L12 21 3 15.5v-7L12 3Z"></path>
+    <path d="M12 13v8"></path>
+  </svg>
+{%- endcapture -%}
+
+{%- capture icon_sliders -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="4" y1="21" x2="4" y2="14"></line>
+    <line x1="4" y1="10" x2="4" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="12"></line>
+    <line x1="12" y1="8" x2="12" y2="3"></line>
+    <line x1="20" y1="21" x2="20" y2="16"></line>
+    <line x1="20" y1="12" x2="20" y2="3"></line>
+    <line x1="1" y1="14" x2="7" y2="14"></line>
+    <line x1="9" y1="8" x2="15" y2="8"></line>
+    <line x1="17" y1="16" x2="23" y2="16"></line>
+  </svg>
+{%- endcapture -%}
+
+{%- capture icon_chat -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 9h.5A3.5 3.5 0 0 1 21 12.5v5l-2-1.2H14a3.5 3.5 0 0 1-3.5-3.5"></path>
+    <path d="M14 11.5A3.5 3.5 0 0 0 10.5 8H5L3 9.5V5.5A3.5 3.5 0 0 1 6.5 2H13A3.5 3.5 0 0 1 16.5 5.5V8"></path>
+  </svg>
+{%- endcapture -%}
+
+{%- capture icon_star -%}
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+{%- endcapture -%}
+
+<div class="trust-badges-section-{{ section.id }} section-{{ section.id }}-padding" id="TrustBadges-{{ section.id }}">
+  <div class="trust-badges-container">
+    <div class="trust-badges-grid">
+      {%- for block in section.blocks -%}
+        <{% if block.settings.feature_url != blank %}a href="{{ block.settings.feature_url }}"{% else %}div{% endif %} class="trust-badge-card" {{ block.shopify_attributes }}>
+          
+          {%- unless block.settings.hide_image -%}
+            <div class="trust-badge-icon-box">
+              {%- if block.settings.feature_image != blank -%}
+                <img src="{{ block.settings.feature_image | image_url: width: 80 }}" alt="{{ block.settings.feature_title | strip_html | escape }}" loading="lazy">
+              {%- else -%}
+                {%- case forloop.index -%}
+                  {%- when 1 -%}{% if section.settings.minimal_layout %}{{ icon_box }}{% else %}{{ icon_delivery }}{% endif %}
+                  {%- when 2 -%}{% if section.settings.minimal_layout %}{{ icon_sliders }}{% else %}{{ icon_guarantee }}{% endif %}
+                  {%- when 3 -%}{% if section.settings.minimal_layout %}{{ icon_chat }}{% else %}{{ icon_returns }}{% endif %}
+                  {%- when 4 -%}{{ icon_star }}
+                  {%- else -%}{{ icon_delivery }}
+                {%- endcase -%}
+              {%- endif -%}
+            </div>
+          {%- endunless -%}
+
+          <div class="trust-badge-content">
+            <h4 class="trust-badge-title">{{ block.settings.feature_title }}</h4>
+            <div class="trust-badge-desc">{{ block.settings.feature_text }}</div>
+          </div>
+
+        </{% if block.settings.feature_url != blank %}a{% else %}div{% endif %}>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Badges Showcase",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.popup"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background",
+      "default": "#f8fafc"
+    },
+    {
+      "type": "checkbox",
+      "id": "minimal_layout",
+      "label": "Minimal layout (no cards)",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "feature_bg",
+      "label": "Card Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "feature_border_color",
+      "label": "Card Border Color",
+      "default": "rgba(0, 64, 255, 0.08)"
+    },
+    {
+      "type": "color",
+      "id": "feature_icon_color",
+      "label": "Icon Color",
+      "default": "#0040FF"
+    },
+    {
+      "type": "color",
+      "id": "feature_heading_color",
+      "label": "Heading Color",
+      "default": "#0f172a"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Text Color",
+      "default": "#64748b"
+    },
+    {
+      "type": "range",
+      "id": "feature_row",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columns on Desktop",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "feature_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Corner Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Max Content Width",
+      "default": 1320
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "feature_image",
+          "label": "Custom Icon (Optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_image",
+          "label": "Hide Icon",
+          "default": false
+        },
+        {
+          "type": "inline_richtext",
+          "id": "feature_title",
+          "label": "Title",
+          "default": "Fast Shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "feature_text",
+          "label": "Description",
+          "default": "<p>Doorstep delivery with live tracking</p>"
+        },
+        {
+          "type": "url",
+          "id": "feature_url",
+          "label": "Link (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Badges Showcase",
+      "blocks": [
+        {
+          "type": "image",
+          "settings": {
+            "feature_title": "Fast Shipping",
+            "feature_text": "<p>Express delivery & live tracking</p>"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "feature_title": "Price Match",
+            "feature_text": "<p>Best value guarantee on every order</p>"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "feature_title": "Hassle-Free Returns",
+            "feature_text": "<p>14-day return policy</p>"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "feature_title": "5-Star Service",
+            "feature_text": "<p>Verified customer reviews</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

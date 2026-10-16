@@ -1,0 +1,185 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #HeroShowcase-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color | default: '#000000' }};
+    line-height: 0;
+    box-sizing: border-box;
+  }
+
+  .hero-v2-link {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    overflow: hidden;
+  }
+
+  .hero-v2-link:active {
+    opacity: 0.95;
+  }
+
+  .hero-v2-picture {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-v2-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    object-position: center top;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    #HeroShowcase-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile | default: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile | default: 0 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="hero-v2-section" id="HeroShowcase-{{ section.id }}">
+  <a href="{{ section.settings.banner_link | default: routes.all_products_collection_url }}" class="hero-v2-link" aria-label="Explore Perspectaa Smart Living Collection">
+    <picture class="hero-v2-picture">
+      <!-- Mobile View (< 750px) -->
+      {%- if section.settings.hero_image_mobile != blank -%}
+        <source media="(max-width: 749px)" srcset="{{ section.settings.hero_image_mobile | image_url: width: 1200 }}">
+      {%- else -%}
+        <source media="(max-width: 749px)" srcset="{{ 'hero-mobile-image.jpg' | asset_url }}">
+      {%- endif -%}
+
+      <!-- Desktop View (>= 750px) -->
+      {%- if section.settings.hero_image != blank -%}
+        <source media="(min-width: 750px)" srcset="{{ section.settings.hero_image | image_url: width: 3000 }}">
+      {%- else -%}
+        <source media="(min-width: 750px)" srcset="{{ 'hero-main-image.jpg' | asset_url }}">
+      {%- endif -%}
+
+      <!-- Fallback / Base Image -->
+      <img
+        src="{{ 'hero-main-image.jpg' | asset_url }}"
+        alt="{{ section.settings.hero_image.alt | default: 'Perspectaa Intelligent Hardware Designed to Elevate Everyday Living' | escape }}"
+        class="hero-v2-img"
+        loading="eager"
+        fetchpriority="high"
+        width="1024"
+        height="682"
+      >
+    </picture>
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Image Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Desktop Banner Image",
+      "info": "Upload your desktop banner image. Defaults to standard landscape showcase if empty."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_mobile",
+      "label": "Mobile Banner Image",
+      "info": "Upload your creative mobile banner image. Defaults to the optimized mobile vertical banner if empty."
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner Link",
+      "info": "Optional: Make the entire image clickable (e.g. /collections/all)."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Image Banner"
+    }
+  ]
+}
+{% endschema %}

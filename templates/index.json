@@ -1,0 +1,509 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_product_showcase": {
+      "type": "hero-product-showcase",
+      "settings": {
+        "hero_image": "shopify://shop_images/WhatsApp_Image_2026-09-19_at_12.30.46_AM.jpg",
+        "hero_image_mobile": "shopify://shop_images/WhatsApp_Image_2026-09-19_at_12.28.00_AM.jpg",
+        "banner_link": "shopify://products/diy-k-pop-demon-hunters-inspired-charm-bracelet-kit",
+        "bg_color": "#000000",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "collection_list_4BEfiy": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_QnMLpT": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "accessories",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "featured_collection_PQzERj": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "cosmetics",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "featured_collection_7KcTTC": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "daily",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "featured_collection_kWGiVL": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "health",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "featured_collection_3ezBf7": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "kids",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_QnMLpT",
+        "featured_collection_PQzERj",
+        "featured_collection_7KcTTC",
+        "featured_collection_kWGiVL",
+        "featured_collection_3ezBf7"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Collections",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "image_radius": 0,
+        "columns_desktop": 5,
+        "color_scheme": "",
+        "subtitle_center": true,
+        "show_arrow": false,
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Our Best Sellers",
+        "description": "",
+        "collection_text_alignment": "center",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "all-products",
+        "show_collection_image": false,
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "navigation_on_desk": true,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_no_crop": true,
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_scroll_tags": false,
+        "enable_quick_desc": false,
+        "quick_desc_legth": 90,
+        "quick_desc_size": 14,
+        "enable_quick_add": false,
+        "show_secondary_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "navigation_on_mobile": true,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "featured_product_custom": {
+      "type": "featured-product",
+      "blocks": {
+        "review": {
+          "type": "review",
+          "settings": {
+            "lrw_text": "<strong>4.8 – 54 Reviews</strong>",
+            "text_size": 14,
+            "star_size": 0.8,
+            "star_rating": 5,
+            "lrw_star_color": "#ffb800",
+            "lrw_color": "#d50000",
+            "margin_top": 0,
+            "margin_bottom": 6
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "fomo": {
+          "type": "fomo",
+          "settings": {
+            "fomo_text_before": "<strong>(x) PEOPLE ARE LOOKING AT THIS!</strong>",
+            "text_size": 11,
+            "text_alignment": "flex-start",
+            "icon_size": 20,
+            "color_scheme": "",
+            "fomo_border_activate": false,
+            "fomo_border": 0,
+            "fomo_border_color": "#efefef",
+            "fomo_min": 6,
+            "fomo_max": 14,
+            "fomo_speed": 3,
+            "padding_top": 4,
+            "padding_bottom": 8,
+            "margin_top": 6,
+            "margin_bottom": 10
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_style": "price",
+            "price_size_2": 1,
+            "badge_size": 14,
+            "sale_price_color": "#d50000",
+            "badge_price": "#ffffff",
+            "badge_bg": "#d50000",
+            "badge_border": "#d50000",
+            "price_bold": true,
+            "price_bold_2": true,
+            "badge_hide": false,
+            "taxes_hide": false,
+            "shipping_hide": false,
+            "padding_top": 4,
+            "padding_bottom": 8
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "cart_text": "Buy Now",
+            "skip_cart": false,
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "text_benefits": {
+          "type": "text_benefits",
+          "settings": {
+            "benefits": "<p>• DIY Fantasy K-Pop Charm Bracelet Kit</p><p>• Cute, detailed charms for everyday outfits</p><p>• Fun gift for kids, teens, and adults</p><p>• Unique anime-inspired accessory</p><p>• Perfect for gifting or treating yourself</p>",
+            "text_size": 15,
+            "padding_top": 14,
+            "padding_bottom": 14
+          }
+        },
+        "promo": {
+          "type": "promo",
+          "settings": {
+            "icon": "return",
+            "icon_width": 20,
+            "content": "<p>100% Satisfaction Guaranteed</p>",
+            "font_size": 95,
+            "margin_top": 10,
+            "margin_bottom": 10
+          }
+        }
+      },
+      "block_order": [
+        "review",
+        "title",
+        "fomo",
+        "price",
+        "buy_buttons",
+        "text_benefits",
+        "promo"
+      ],
+      "settings": {
+        "product": "diy-k-pop-demon-hunters-inspired-charm-bracelet-kit",
+        "color_scheme": "background-1",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_zoom": "hover",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "featured_collection_4kVWe8": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "title": "Trending Hardware & Customer Favorites",
+        "description": "<p>Our top-rated smart tech essentials, backed by thousands of verified reviews.</p>",
+        "collection_text_alignment": "center",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "all-products",
+        "show_collection_image": false,
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "navigation_on_desk": true,
+        "color_scheme": "",
+        "image_ratio": "portrait",
+        "image_no_crop": true,
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_scroll_tags": false,
+        "enable_quick_desc": false,
+        "quick_desc_legth": 90,
+        "quick_desc_size": 14,
+        "enable_quick_add": false,
+        "show_secondary_add": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "navigation_on_mobile": true,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "trust_badges_pNiyYk": {
+      "type": "trust-badges",
+      "blocks": {
+        "image_NgA7Lw": {
+          "type": "image",
+          "settings": {
+            "hide_image": false,
+            "feature_title": "Tracked Shipping",
+            "feature_text": "<p>2–5 days dispatch · Tracked delivery</p>",
+            "feature_url": ""
+          }
+        },
+        "image_XHhRUF": {
+          "type": "image",
+          "settings": {
+            "hide_image": false,
+            "feature_title": "Price Match",
+            "feature_text": "<p>Best value guarantee on every order</p>",
+            "feature_url": ""
+          }
+        },
+        "image_DJ7azn": {
+          "type": "image",
+          "settings": {
+            "hide_image": false,
+            "feature_title": "14-Day Returns",
+            "feature_text": "<p>100% hassle-free exchange & refunds</p>",
+            "feature_url": ""
+          }
+        },
+        "image_7kBLhh": {
+          "type": "image",
+          "settings": {
+            "hide_image": false,
+            "feature_title": "5-Star Rated",
+            "feature_text": "<p>Customer satisfaction #1 priority</p>",
+            "feature_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_NgA7Lw",
+        "image_XHhRUF",
+        "image_DJ7azn",
+        "image_7kBLhh"
+      ],
+      "name": "Trust Badges Showcase",
+      "settings": {
+        "background_color": "#f8fafc",
+        "minimal_layout": false,
+        "feature_bg": "#ffffff",
+        "feature_border_color": "#0040ff14",
+        "feature_icon_color": "#0040ff",
+        "feature_heading_color": "#0f172a",
+        "feature_text_color": "#64748b",
+        "feature_row": 4,
+        "feature_radius": 20,
+        "content_width": 1320,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "faq_accordion": {
+      "type": "faq-accordion",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What kind of products does Perspectaa offer?",
+            "answer": "<p>Perspectaa specializes in premium smart lifestyle hardware, wellness technology (such as our NŌX™ Sinus &amp; Pressure Relief system), ambient lighting, and daily health essentials engineered for peak performance.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take and how do I track my order?",
+            "answer": "<p>Orders are processed within 2–5 business days. Estimated delivery after dispatch is 7–15 business days for US orders and 8–20 business days for Canada. You will receive an automated tracking link via email as soon as your package ships so you can follow its journey live.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your refund policy?",
+            "answer": "<p>We offer a 14-day return policy on all eligible orders. If you are not satisfied, contact us within 14 days of delivery and we will guide you through a hassle-free return or replacement.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is checkout and payment secure on your site?",
+            "answer": "<p>Yes, all orders are processed via 256-bit SSL encrypted checkout gateways. We accept Visa, MasterCard, PayPal, Apple Pay, and Google Pay with complete data protection.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I contact your customer support team?",
+            "answer": "<p>Our dedicated support team is available 24/7. You can contact us anytime through our Contact page or by emailing perspectaasupport@gmail.com. We reply to all inquiries within 2 hours.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_4",
+        "faq_5",
+        "faq_6"
+      ],
+      "settings": {
+        "bg_color": "#f8fafc",
+        "badge": "✦ CLEAR ANSWERS, ZERO GUESSWORK",
+        "heading": "Frequently Asked Questions",
+        "subheading": "Quick answers to everything you need to know about our products, shipping, and returns.",
+        "open_first": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "customer_reviews": {
+      "type": "customer-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Arrived fast and actually works as described. Finally a store that isn't just another random ad.",
+            "author_name": "Maya L.",
+            "author_initials": "ML"
+          }
+        },
+        "review_2": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "The kids' stuff was a hit, and checkout was painless. Already ordered again.",
+            "author_name": "Daniel K.",
+            "author_initials": "DK"
+          }
+        },
+        "review_3": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Good prices, and the 14-day returns made me comfortable trying something new.",
+            "author_name": "Priya S.",
+            "author_initials": "PS"
+          }
+        },
+        "review_4": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Exactly the kind of trending find I keep seeing — except here it was in stock and shipped.",
+            "author_name": "James R.",
+            "author_initials": "JR"
+          }
+        },
+        "review_5": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "The pet plug actually quieted our evenings. I'll be back for the rest of the house.",
+            "author_name": "Sofia R.",
+            "author_initials": "SR"
+          }
+        },
+        "review_6": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Clean checkout, honest prices, and it showed up when they said it would. That's rare lately.",
+            "author_name": "Ben W.",
+            "author_initials": "BW"
+          }
+        },
+        "review_7": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Bought it as a gift. It arrived fast and looked even better than the photos.",
+            "author_name": "Aisha M.",
+            "author_initials": "AM"
+          }
+        },
+        "review_8": {
+          "type": "review_item",
+          "settings": {
+            "review_text": "The NŌX sinus relief device worked wonders from day one. I can finally breathe easily and sleep through the night without congestion.",
+            "author_name": "Marcus K.",
+            "author_initials": "MK"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8"
+      ],
+      "settings": {
+        "bg_color": "#0a0e1a",
+        "text_color": "#ffffff",
+        "badge": "✦ VERIFIED REVIEWS",
+        "heading": "Loved by shoppers worldwide",
+        "subheading": "Real orders. Real results. The reason people come back.",
+        "enable_dual_row": false,
+        "enable_fade": true,
+        "pause_on_hover": true,
+        "scroll_speed": 35,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "hero_product_showcase",
+    "collection_list_4BEfiy",
+    "best_sellers",
+    "featured_product_custom",
+    "featured_collection_4kVWe8",
+    "trust_badges_pNiyYk",
+    "faq_accordion",
+    "customer_reviews"
+  ]
+}

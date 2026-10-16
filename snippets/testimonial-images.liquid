@@ -1,0 +1,27 @@
+{{ 'image-bar.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="lm-tot-bar"
+  style="
+    --bar-font-size:{{block.settings.text_size}}px;
+    --bar-zoom:{{block.settings.image_size}};
+    --bar-image-space:{{block.settings.image_space}}px;
+  "
+>
+  <div class="lm-img-bar" {{ block.shopify_attributes }}>
+    <img src="{{ 'man_avatar_1.jpg' | asset_url }}" class="image" alt="User review" style="width:38px; height:38px; border-radius:50%; object-fit:cover; margin-right:-10px; border:2px solid #ffffff; box-shadow:0 2px 4px rgba(0,0,0,0.1);" />
+    <img src="{{ 'man_avatar_2.jpg' | asset_url }}" class="image" alt="User review" style="width:38px; height:38px; border-radius:50%; object-fit:cover; margin-right:-10px; border:2px solid #ffffff; box-shadow:0 2px 4px rgba(0,0,0,0.1);" />
+    <img src="{{ 'man_avatar_3.jpg' | asset_url }}" class="image" alt="User review" style="width:38px; height:38px; border-radius:50%; object-fit:cover; margin-right:-10px; border:2px solid #ffffff; box-shadow:0 2px 4px rgba(0,0,0,0.1);" />
+    <img src="{{ 'man_avatar_4.jpg' | asset_url }}" class="image" alt="User review" style="width:38px; height:38px; border-radius:50%; object-fit:cover; margin-right:-10px; border:2px solid #ffffff; box-shadow:0 2px 4px rgba(0,0,0,0.1);" />
+    <img src="{{ 'man_avatar_5.jpg' | asset_url }}" class="image" alt="User review" style="width:38px; height:38px; border-radius:50%; object-fit:cover; margin-right:-10px; border:2px solid #ffffff; box-shadow:0 2px 4px rgba(0,0,0,0.1);" />
+  </div>
+  <span class="{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}">
+    {{
+      block.settings.text_block
+      | replace: '[', '<span class="lumin-text__fancy1">'
+      | replace: ']', '</span>'
+      | replace: '((', '<span class="lumin-text__fancy2">'
+      | replace: '))', '</span>'
+    -}}
+  </span>
+</div>

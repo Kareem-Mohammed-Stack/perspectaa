@@ -1,0 +1,388 @@
+{%- if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit' -%}
+{%- liquid
+  assign ugc_files = 'ugc-1.mp4,ugc-2.mp4,ugc-3.mp4,ugc-4.mp4' | split: ','
+-%}
+
+{%- style -%}
+  #UgcVideos-{{ section.id }} {
+    --ugc-bg: {{ section.settings.bg_color }};
+    --ugc-text: {{ section.settings.text_color }};
+    --ugc-accent: {{ section.settings.accent_color }};
+    background: var(--ugc-bg);
+    color: var(--ugc-text);
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #UgcVideos-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__header {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto 2.8rem;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__badge,
+  #UgcVideos-{{ section.id }} .ugc-videos__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ugc-accent);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__badge::before,
+  #UgcVideos-{{ section.id }} .ugc-videos__badge::after,
+  #UgcVideos-{{ section.id }} .ugc-videos__eyebrow::before,
+  #UgcVideos-{{ section.id }} .ugc-videos__eyebrow::after {
+    content: '';
+    width: 2.4rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__heading {
+    margin: 0;
+    color: #1f1d24;
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__subheading {
+    margin: 1rem auto 0;
+    max-width: 42rem;
+    color: #6b645c;
+    font-size: 1.5rem;
+    line-height: 1.55;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__scroller {
+    display: flex;
+    gap: 1.4rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0 0 0.4rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__card {
+    position: relative;
+    flex: 0 0 22.4rem;
+    width: 22.4rem;
+    aspect-ratio: 9 / 16;
+    border-radius: 1.8rem !important;
+    overflow: hidden;
+    background: #111 !important;
+    background-image: none !important;
+    scroll-snap-align: start;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
+    cursor: pointer;
+    border: 0 !important;
+    padding: 0 !important;
+    display: block;
+    transform: none !important;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__card:hover {
+    background: #111 !important;
+    background-image: none !important;
+    transform: none !important;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__card:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__play {
+    position: absolute;
+    inset: auto 1.2rem 1.2rem auto;
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__play svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-left: 0.15rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    #UgcVideos-{{ section.id }} .ugc-videos__scroller {
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    #UgcVideos-{{ section.id }} .ugc-videos__card {
+      flex: none;
+      width: min(28rem, 100%);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    #UgcVideos-{{ section.id }} .ugc-videos__header {
+      margin-bottom: 3.2rem;
+    }
+
+    #UgcVideos-{{ section.id }} .ugc-videos__card {
+      flex-basis: calc((100% - 4.2rem) / 4);
+      width: calc((100% - 4.2rem) / 4);
+    }
+  }
+
+  #UgcVideos-{{ section.id }} .ugc-videos__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+{%- endstyle -%}
+
+<style>
+  .ugc-video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.72);
+    cursor: pointer;
+  }
+
+  .ugc-video-overlay.is-open {
+    display: flex !important;
+  }
+
+  .ugc-video-overlay__player {
+    width: 80vw;
+    height: 80vh;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: #000;
+    cursor: default;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .ugc-video-overlay__player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+</style>
+
+<div id="UgcVideos-{{ section.id }}" class="ugc-videos">
+  <div class="page-width">
+    <div class="ugc-videos__header">
+      {%- if section.settings.badge != blank -%}
+        <p class="ugc-videos__badge">{{ section.settings.badge | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ugc-videos__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="ugc-videos__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="ugc-videos__scroller" role="list">
+      {%- for file in ugc_files -%}
+        <button
+          type="button"
+          class="ugc-videos__card"
+          role="listitem"
+          data-ugc-src="{{ file | asset_url }}"
+          aria-label="Open customer video {{ forloop.index }}"
+        >
+          <video
+            class="ugc-videos__video"
+            src="{{ file | asset_url }}"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            autoplay
+          ></video>
+          <span class="ugc-videos__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+          </span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('UgcVideos-{{ section.id }}');
+    if (!root) return;
+
+    var overlay = document.createElement('div');
+    overlay.className = 'ugc-video-overlay';
+    overlay.setAttribute('hidden', '');
+    overlay.innerHTML =
+      '<div class="ugc-video-overlay__player">' +
+        '<video muted loop playsinline></video>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var player = overlay.querySelector('.ugc-video-overlay__player');
+    var overlayVideo = overlay.querySelector('video');
+    var cards = root.querySelectorAll('.ugc-videos__card');
+
+    function muteAndPlay(video) {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+      video.play().catch(function () {});
+    }
+
+    function closeOverlay() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('hidden', '');
+      overlayVideo.pause();
+      overlayVideo.removeAttribute('src');
+      overlayVideo.load();
+      document.body.style.overflow = '';
+      root.querySelectorAll('.ugc-videos__video').forEach(muteAndPlay);
+    }
+
+    function openOverlay(src) {
+      overlayVideo.src = src;
+      overlay.removeAttribute('hidden');
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      muteAndPlay(overlayVideo);
+    }
+
+    root.querySelectorAll('.ugc-videos__video').forEach(muteAndPlay);
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        openOverlay(card.getAttribute('data-ugc-src'));
+      });
+    });
+
+    overlay.addEventListener('click', function (event) {
+      if (!player.contains(event.target)) closeOverlay();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeOverlay();
+    });
+  })();
+</script>
+{%- else -%}
+<style>#shopify-section-{{ section.id }}{display:none!important;margin:0!important;padding:0!important;height:0!important;overflow:hidden!important;}</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "UGC videos",
+  "tag": "section",
+  "class": "section ugc-videos-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Real customers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Unboxed. Worn. Gifted."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Moments from customers who already opened the kit."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1f1d24"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#C29E58"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC videos"
+    }
+  ]
+}
+{% endschema %}

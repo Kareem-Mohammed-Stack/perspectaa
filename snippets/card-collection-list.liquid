@@ -1,0 +1,100 @@
+{% comment %}
+  Renders a collection card with uniform shape, modern rounded media viewport, and smooth hover effects.
+{% endcomment %}
+
+{%- liquid
+  assign featured_img = card_collection.featured_image
+  if custom_image != blank
+    assign featured_img = custom_image
+  endif
+
+  assign is_all_products = false
+  if card_collection.handle == 'all-products' or card_collection.handle == 'all' or custom_title == 'All products' or card_collection.title == 'All products'
+    assign is_all_products = true
+  endif
+
+  assign item_title = card_collection.title
+  if custom_title != blank
+    assign item_title = custom_title
+  endif
+
+  assign item_url = card_collection.url
+  if custom_link != blank
+    assign item_url = custom_link
+  elsif item_url == blank
+    assign item_url = routes.all_products_collection_url
+  endif
+-%}
+
+<div class="card-wrapper animate-arrow collection-custom-card-wrapper">
+  <div class="collection-category-card">
+    
+    <!-- Uniform Media Viewport -->
+    <a href="{{ item_url }}" class="collection-card-media-box" aria-label="{{ item_title | default: 'Category' | escape }}">
+      {%- if is_all_products and custom_image == blank -%}
+        <img 
+          src="{{ 'collection-all-products.jpg' | asset_url }}" 
+          alt="{{ item_title | default: 'All Products' }}" 
+          width="600" 
+          height="600" 
+          loading="lazy"
+          class="collection-card-img"
+        >
+      {%- elsif featured_img != blank -%}
+        {%- if featured_img contains 'hero-product' or featured_img contains 'collection-' -%}
+          <img
+            src="{{ featured_img | asset_url }}"
+            alt="{{ item_title | default: 'Category' | escape }}"
+            width="600"
+            height="600"
+            loading="lazy"
+            class="collection-card-img"
+          >
+        {%- else -%}
+          <img
+            srcset="
+              {%- if featured_img.width >= 165 -%}{{ featured_img | image_url: width: 165 }} 165w,{%- endif -%}
+              {%- if featured_img.width >= 330 -%}{{ featured_img | image_url: width: 330 }} 330w,{%- endif -%}
+              {%- if featured_img.width >= 535 -%}{{ featured_img | image_url: width: 535 }} 535w,{%- endif -%}
+              {%- if featured_img.width >= 750 -%}{{ featured_img | image_url: width: 750 }} 750w,{%- endif -%}
+              {{ featured_img | image_url }} {{ featured_img.width }}w
+            "
+            src="{{ featured_img | image_url: width: 700 }}"
+            sizes="(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw"
+            alt="{{ item_title | default: 'Category' | escape }}"
+            loading="lazy"
+            class="collection-card-img"
+          >
+        {%- endif -%}
+      {%- else -%}
+        <img 
+          src="{{ 'collection-all-products.jpg' | asset_url }}" 
+          alt="{{ item_title | default: 'Category' }}" 
+          width="600" 
+          height="600" 
+          loading="lazy"
+          class="collection-card-img"
+        >
+      {%- endif -%}
+    </a>
+
+    <!-- Category Info (Title & Link) -->
+    <div class="collection-card-meta">
+      <h3 class="collection-card-heading text-center">
+        <a href="{{ item_url }}" class="collection-card-link" style="justify-content: center; width: 100%; text-align: center;">
+          <span>{{ item_title | default: 'Featured Category' }}</span>
+        </a>
+      </h3>
+      {%- if custom_desc != blank -%}
+        <p class="collection-card-desc text-center">
+          {{ custom_desc }}
+        </p>
+      {%- elsif card_collection.description != blank -%}
+        <p class="collection-card-desc text-center">
+          {{ card_collection.description | strip_html | truncatewords: 10 }}
+        </p>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>

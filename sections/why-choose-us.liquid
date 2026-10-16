@@ -1,0 +1,547 @@
+{%- comment -%}
+  Creative "Why Choose Us" / Value Pillars Section
+  High-converting, creative glassmorphic cards with animated icons, stat badges, and trust indicators.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .why-us-section {
+    position: relative;
+    background: {{ section.settings.bg_color | default: '#0a192f' }};
+    color: #ffffff;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Ambient Mesh Glow in the Background */
+  .why-us-ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 64, 255, 0.22) 0%, rgba(96, 165, 250, 0.1) 45%, transparent 70%);
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .why-us-glow-1 {
+    top: -10%;
+    left: 10%;
+  }
+  .why-us-glow-2 {
+    bottom: -15%;
+    right: 5%;
+  }
+
+  .why-us-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Section Header */
+  .why-us-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.5rem auto;
+  }
+
+  .why-us-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    padding: 9px 22px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .why-us-heading {
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .why-us-subheading {
+    font-size: clamp(1.1rem, 1.35vw, 1.25rem);
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  /* Grid of Value Cards */
+  .why-us-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .why-us-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .why-us-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Creative Value Card */
+  .why-us-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+    padding: 2.25rem 1.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
+
+  .why-us-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(0, 64, 255, 0.18) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .why-us-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(96, 165, 250, 0.35);
+    box-shadow: 0 20px 40px -10px rgba(0, 64, 255, 0.25), 0 0 20px rgba(0, 64, 255, 0.1);
+  }
+
+  .why-us-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Icon Container */
+  .why-us-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 64, 255, 0.25) 0%, rgba(96, 165, 250, 0.12) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: #60a5fa;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .why-us-card:hover .why-us-icon-box {
+    transform: scale(1.08) rotate(-3deg);
+    background: linear-gradient(135deg, #0040FF 0%, #3b82f6 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 64, 255, 0.4);
+  }
+
+  .why-us-icon-box svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Tag Badge on Card */
+  .why-us-card-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+    background: rgba(0, 64, 255, 0.15);
+    border: 1px solid rgba(0, 64, 255, 0.3);
+    border-radius: 6px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+
+  .why-us-card-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .why-us-card-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  /* Bottom Trust Strip & CTA */
+  .why-us-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .why-us-trust-stars-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .why-us-stars {
+    color: #60a5fa;
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+  .why-us-trust-text {
+    font-size: 14px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .why-us-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #0040FF;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 10px 25px -5px rgba(0, 64, 255, 0.4);
+    border: none;
+  }
+  .why-us-btn:hover {
+    background-color: #0031c4;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -5px rgba(0, 64, 255, 0.5);
+  }
+  .why-us-btn .btn-arrow {
+    transition: transform 0.2s ease;
+  }
+  .why-us-btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  @media screen and (max-width: 640px) {
+    .why-us-footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+{%- endstyle -%}
+
+<div class="why-us-section section-{{ section.id }}-padding" id="WhyUs-{{ section.id }}">
+  <div class="why-us-ambient-glow why-us-glow-1" aria-hidden="true"></div>
+  <div class="why-us-ambient-glow why-us-glow-2" aria-hidden="true"></div>
+
+  <div class="why-us-container">
+    
+    <!-- Section Header -->
+    <div class="why-us-header">
+      {%- if section.settings.badge != blank -%}
+        <div class="why-us-pill-badge">
+          <span>{{ section.settings.badge }}</span>
+        </div>
+      {%- endif -%}
+
+      <h2 class="why-us-heading">
+        {{ section.settings.heading | default: 'Why Shop With Us?' }}
+      </h2>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="why-us-subheading">
+          {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- 4 Value Proposition Cards -->
+    <div class="why-us-grid">
+      
+      <!-- Card 1: Curated Quality -->
+      <div class="why-us-card">
+        <div class="why-us-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <span class="why-us-card-badge">{{ section.settings.card_1_badge | default: 'TOP 1% TESTED' }}</span>
+        <h3 class="why-us-card-title">{{ section.settings.card_1_title | default: 'Curated Innovation' }}</h3>
+        <p class="why-us-card-text">
+          {{ section.settings.card_1_text | default: 'Every piece of smart hardware is rigorously tested for durability, performance, and everyday utility.' }}
+        </p>
+      </div>
+
+      <!-- Card 2: Express Delivery -->
+      <div class="why-us-card">
+        <div class="why-us-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <span class="why-us-card-badge">{{ section.settings.card_2_badge | default: 'TRACKED & INSURED' }}</span>
+        <h3 class="why-us-card-title">{{ section.settings.card_2_title | default: 'Fast Express Shipping' }}</h3>
+        <p class="why-us-card-text">
+          {{ section.settings.card_2_text | default: 'Priority order dispatch with real-time end-to-end package tracking straight to your doorstep.' }}
+        </p>
+      </div>
+
+      <!-- Card 3: Quality Checked -->
+      <div class="why-us-card">
+        <div class="why-us-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </div>
+        <span class="why-us-card-badge">{{ section.settings.card_3_badge | default: 'QUALITY CHECKED' }}</span>
+        <h3 class="why-us-card-title">{{ section.settings.card_3_title | default: 'Quality Checked' }}</h3>
+        <p class="why-us-card-text">
+          {{ section.settings.card_3_text | default: 'Every product is inspected against our premium quality standards before it ships.' }}
+        </p>
+      </div>
+
+      <!-- Card 4: 24/7 Support -->
+      <div class="why-us-card">
+        <div class="why-us-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <span class="why-us-card-badge">{{ section.settings.card_4_badge | default: '24/7 PRIORITY CARE' }}</span>
+        <h3 class="why-us-card-title">{{ section.settings.card_4_title | default: 'Dedicated Support' }}</h3>
+        <p class="why-us-card-text">
+          {{ section.settings.card_4_text | default: 'Our dedicated customer success team is available around the clock to assist you with any questions.' }}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Footer Trust Strip -->
+    <div class="why-us-footer">
+      <div class="why-us-trust-stars-wrap">
+        <span class="why-us-stars">★★★★★</span>
+        <span class="why-us-trust-text">4.9/5 Average Rating • Verified Customer Feedback</span>
+      </div>
+
+      {%- if section.settings.btn_text != blank -%}
+        <a href="{{ section.settings.btn_link | default: routes.all_products_collection_url }}" class="why-us-btn">
+          <span>{{ section.settings.btn_text }}</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Why Choose Us Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0a192f"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Top Eyebrow Badge",
+      "default": "✦ THE PERSPECTAA ADVANTAGE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Shop With Us?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Engineered for everyday excellence, backed by guaranteed customer satisfaction and premium service."
+    },
+    {
+      "type": "header",
+      "content": "Pillar 1"
+    },
+    {
+      "type": "text",
+      "id": "card_1_badge",
+      "label": "Card 1 Badge",
+      "default": "TOP 1% TESTED"
+    },
+    {
+      "type": "text",
+      "id": "card_1_title",
+      "label": "Card 1 Title",
+      "default": "Curated Innovation"
+    },
+    {
+      "type": "textarea",
+      "id": "card_1_text",
+      "label": "Card 1 Description",
+      "default": "Every piece of smart hardware is rigorously tested for durability, performance, and everyday utility."
+    },
+    {
+      "type": "header",
+      "content": "Pillar 2"
+    },
+    {
+      "type": "text",
+      "id": "card_2_badge",
+      "label": "Card 2 Badge",
+      "default": "TRACKED & INSURED"
+    },
+    {
+      "type": "text",
+      "id": "card_2_title",
+      "label": "Card 2 Title",
+      "default": "Fast Express Shipping"
+    },
+    {
+      "type": "textarea",
+      "id": "card_2_text",
+      "label": "Card 2 Description",
+      "default": "Priority order dispatch with real-time end-to-end package tracking straight to your doorstep."
+    },
+    {
+      "type": "header",
+      "content": "Pillar 3"
+    },
+    {
+      "type": "text",
+      "id": "card_3_badge",
+      "label": "Card 3 Badge",
+      "default": "QUALITY CHECKED"
+    },
+    {
+      "type": "text",
+      "id": "card_3_title",
+      "label": "Card 3 Title",
+      "default": "Quality Checked"
+    },
+    {
+      "type": "textarea",
+      "id": "card_3_text",
+      "label": "Card 3 Description",
+      "default": "Every product is inspected against our premium quality standards before it ships."
+    },
+    {
+      "type": "header",
+      "content": "Pillar 4"
+    },
+    {
+      "type": "text",
+      "id": "card_4_badge",
+      "label": "Card 4 Badge",
+      "default": "24/7 PRIORITY CARE"
+    },
+    {
+      "type": "text",
+      "id": "card_4_title",
+      "label": "Card 4 Title",
+      "default": "Dedicated Support"
+    },
+    {
+      "type": "textarea",
+      "id": "card_4_text",
+      "label": "Card 4 Description",
+      "default": "Our dedicated customer success team is available around the clock to assist you with any questions."
+    },
+    {
+      "type": "header",
+      "content": "CTA Button"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Label",
+      "default": "Explore Our Catalog"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Choose Us Showcase"
+    }
+  ]
+}
+{% endschema %}

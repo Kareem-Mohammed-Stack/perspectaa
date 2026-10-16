@@ -1,0 +1,59 @@
+<script>
+  (function () {
+    function muteVideo(video) {
+      if (!video || video.nodeName !== 'VIDEO') return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.volume = 0;
+      video.setAttribute('muted', '');
+    }
+
+    function muteEmbed(iframe) {
+      if (!iframe || !iframe.getAttribute) return;
+      var src = iframe.getAttribute('src') || iframe.getAttribute('data-src') || '';
+      if (!src) return;
+      var next = src;
+      if ((/youtube\.com|youtu\.be/i).test(src) && src.indexOf('mute=') === -1) {
+        next += (src.indexOf('?') === -1 ? '?' : '&') + 'mute=1';
+      }
+      if ((/vimeo\.com/i).test(src) && src.indexOf('muted=') === -1) {
+        next += (src.indexOf('?') === -1 ? '?' : '&') + 'muted=1';
+      }
+      if (next !== src) {
+        if (iframe.hasAttribute('src')) iframe.src = next;
+        if (iframe.hasAttribute('data-src')) iframe.setAttribute('data-src', next);
+      }
+    }
+
+    function muteAll(root) {
+      (root || document).querySelectorAll('video').forEach(muteVideo);
+      (root || document).querySelectorAll('iframe').forEach(muteEmbed);
+    }
+
+    muteAll(document);
+
+    document.addEventListener('play', function (event) {
+      muteVideo(event.target);
+    }, true);
+
+    document.addEventListener('volumechange', function (event) {
+      if (event.target && event.target.nodeName === 'VIDEO' && (!event.target.muted || event.target.volume > 0)) {
+        muteVideo(event.target);
+      }
+    }, true);
+
+    if (typeof MutationObserver !== 'undefined') {
+      var observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            if (node.nodeType !== 1) return;
+            if (node.nodeName === 'VIDEO') muteVideo(node);
+            else if (node.nodeName === 'IFRAME') muteEmbed(node);
+            else muteAll(node);
+          });
+        });
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  })();
+</script>

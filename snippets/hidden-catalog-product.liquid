@@ -1,0 +1,62 @@
+{% doc %}
+Outputs 1 when a product should be hidden from collection, search, and related grids.
+Used for Shopify bundle / quantity-break / gift-set products.
+@param {object} product - Product to evaluate
+{% enddoc %}
+{%- liquid
+  assign skip = false
+  unless product == blank
+    assign title_check = product.title | downcase | strip
+    assign type_check = product.type | downcase | strip
+    assign handle_check = product.handle | downcase
+    assign suffix_check = product.template_suffix | downcase
+
+    if type_check == 'bundle' or type_check == 'bundles' or type_check == 'gift bundle' or type_check == 'set'
+      assign skip = true
+    endif
+
+    if suffix_check == 'bundle'
+      assign skip = true
+    endif
+
+    if product.tags contains 'bundle' or product.tags contains 'Bundle' or product.tags contains 'hide-from-catalog' or product.tags contains 'gift-bundle'
+      assign skip = true
+    endif
+
+    if title_check contains 'buy 1' or title_check contains 'buy 2' or title_check contains 'buy 3' or title_check contains 'buy 4' or title_check contains 'buy 5'
+      assign skip = true
+    endif
+
+    if handle_check contains 'buy-1' or handle_check contains 'buy-2' or handle_check contains 'buy-3' or handle_check contains 'buy-4' or handle_check contains 'buy-5'
+      assign skip = true
+    endif
+
+    if title_check contains 'bundle' or handle_check contains 'bundle'
+      assign skip = true
+    endif
+
+    if title_check contains 'complete the gift' or handle_check contains 'complete-the-gift'
+      assign skip = true
+    endif
+
+    if title_check contains 'double and triple' or handle_check contains 'double-and-triple'
+      assign skip = true
+    endif
+
+    if title_check contains 'double set' or title_check contains 'triple set' or title_check contains 'double & triple'
+      assign skip = true
+    endif
+
+    if handle_check contains 'double-set' or handle_check contains 'triple-set' or handle_check contains 'double-triple'
+      assign skip = true
+    endif
+
+    if title_check contains 'gift set' or title_check contains 'gift bundle' or handle_check contains 'gift-set' or handle_check contains 'gift-bundle'
+      assign skip = true
+    endif
+  endunless
+
+  if skip
+    echo '1'
+  endif
+-%}

@@ -1,0 +1,80 @@
+<div id="back-to-top" class="back-to-top is-hidden">
+  <button type="button" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 14.5 12 8.5l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: 1.6rem;
+    bottom: 9rem;
+    z-index: 40;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  }
+
+  .back-to-top.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+
+  .back-to-top button {
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(18, 18, 18, 0.12);
+  }
+
+  .back-to-top button:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .back-to-top svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .back-to-top {
+      right: 1.2rem;
+      bottom: 10rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var backToTop = document.getElementById('back-to-top');
+    if (!backToTop) return;
+
+    function toggleButton() {
+      if (window.scrollY > 400) {
+        backToTop.classList.remove('is-hidden');
+      } else {
+        backToTop.classList.add('is-hidden');
+      }
+    }
+
+    window.addEventListener('scroll', toggleButton, { passive: true });
+    toggleButton();
+
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>

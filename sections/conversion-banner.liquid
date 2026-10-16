@@ -1,0 +1,360 @@
+{%- comment -%}
+  Creative Conversion Banner Section
+  Replaces the generic pink banner with a high-converting, luxury branded closing CTA banner.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .conversion-banner-section {
+    position: relative;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .conversion-banner-wrapper {
+    position: relative;
+    background: {{ section.settings.bg_color | default: '#0a192f' }};
+    border-radius: 36px;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.18), 0 0 40px rgba(0, 64, 255, 0.15);
+  }
+
+  /* Ambient Glowing Backdrop */
+  .conversion-ambient-orb {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 64, 255, 0.3) 0%, rgba(96, 165, 250, 0.15) 45%, transparent 70%);
+    filter: blur(85px);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .conversion-orb-1 {
+    top: -30%;
+    left: -10%;
+  }
+  .conversion-orb-2 {
+    bottom: -35%;
+    right: -10%;
+  }
+
+  .conversion-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 80%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .conversion-content {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .conversion-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 9999px;
+    padding: 9px 22px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #93c5fd;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .conversion-pill-dot {
+    width: 7px;
+    height: 7px;
+    background: #60a5fa;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #60a5fa;
+  }
+
+  .conversion-heading {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 0 0 1.25rem 0;
+  }
+
+  .conversion-description {
+    font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 auto 2.75rem auto;
+    max-width: 680px;
+  }
+
+  .conversion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    margin-bottom: 3rem;
+  }
+
+  .conversion-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #0040FF;
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 18px 40px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 12px 28px -5px rgba(0, 64, 255, 0.45);
+    border: none;
+  }
+  .conversion-btn-primary:hover {
+    background-color: #0031c4;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -5px rgba(0, 64, 255, 0.55);
+  }
+  .conversion-btn-primary .btn-arrow {
+    transition: transform 0.2s ease;
+  }
+  .conversion-btn-primary:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .conversion-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 18px 36px;
+    border-radius: 9999px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(8px);
+  }
+  .conversion-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Trust Indicators Grid */
+  .conversion-trust-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .conversion-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .conversion-trust-icon {
+    font-size: 15px;
+    color: #60a5fa;
+  }
+
+  @media screen and (max-width: 600px) {
+    .conversion-banner-wrapper {
+      border-radius: 24px;
+      padding: 2.25rem 1.25rem;
+    }
+    .conversion-trust-grid {
+      gap: 1rem 1.5rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="conversion-banner-section section-{{ section.id }}-padding" id="ConversionBanner-{{ section.id }}">
+  <div class="page-width">
+    <div class="conversion-banner-wrapper">
+      
+      <!-- Ambient Glows & Grid Background -->
+      <div class="conversion-ambient-orb conversion-orb-1" aria-hidden="true"></div>
+      <div class="conversion-ambient-orb conversion-orb-2" aria-hidden="true"></div>
+      <div class="conversion-grid-pattern" aria-hidden="true"></div>
+
+      <!-- Foreground Content -->
+      <div class="conversion-content">
+        
+        {%- if section.settings.badge != blank -%}
+          <div class="conversion-pill-badge">
+            <span class="conversion-pill-dot"></span>
+            <span>{{ section.settings.badge }}</span>
+          </div>
+        {%- endif -%}
+
+        <h2 class="conversion-heading">
+          {{ section.settings.heading | default: 'Ready to Elevate Your Everyday Experience?' }}
+        </h2>
+
+        <p class="conversion-description">
+          {{ section.settings.description | default: 'Join thousands of satisfied customers discovering next-generation smart lifestyle hardware, ambient acoustics, and wellness essentials.' }}
+        </p>
+
+        <div class="conversion-actions">
+          <a href="{{ section.settings.primary_btn_link | default: routes.all_products_collection_url }}" class="conversion-btn-primary">
+            <span>{{ section.settings.primary_btn_text | default: 'Shop All Products' }}</span>
+            <span class="btn-arrow">→</span>
+          </a>
+
+          {%- if section.settings.secondary_btn_text != blank -%}
+            <a href="{{ section.settings.secondary_btn_link | default: routes.all_products_collection_url }}" class="conversion-btn-secondary">
+              {{ section.settings.secondary_btn_text | default: 'Explore Catalog' }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        <!-- Trust Signals Row -->
+        <div class="conversion-trust-grid">
+          <div class="conversion-trust-item">
+            <span class="conversion-trust-icon">⚡</span>
+            <span>Tracked Shipping</span>
+          </div>
+          <div class="conversion-trust-item">
+            <span class="conversion-trust-icon">🛡️</span>
+            <span>14-Day Returns</span>
+          </div>
+          <div class="conversion-trust-item">
+            <span class="conversion-trust-icon">🔒</span>
+            <span>100% Secure Checkout</span>
+          </div>
+          <div class="conversion-trust-item">
+            <span class="conversion-trust-icon">★</span>
+            <span>4.9/5 (Verified Customer Rating)</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Conversion Banner CTA",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Banner Background Color",
+      "default": "#0a192f"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Eyebrow Badge",
+      "default": "✦ + LIMITED TIME PROMO • SPECIAL OFFERS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to Elevate Your Everyday Experience?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join thousands of satisfied customers discovering next-generation smart lifestyle hardware, ambient acoustics, and wellness essentials."
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_text",
+      "label": "Primary Button Text",
+      "default": "Shop All Products"
+    },
+    {
+      "type": "url",
+      "id": "primary_btn_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_text",
+      "label": "Secondary Button Text",
+      "default": "Explore Catalog"
+    },
+    {
+      "type": "url",
+      "id": "secondary_btn_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Conversion Banner CTA"
+    }
+  ]
+}
+{% endschema %}

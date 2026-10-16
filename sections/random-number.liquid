@@ -1,0 +1,361 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .section-{{ section.id }}-margin {
+    padding-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-margin {
+      padding-top: {{ section.settings.margin_top }}px;
+      padding-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<script>
+  // Function to generate a random number between a given range (min and max)
+  function getRandomNumber(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  // Function to update the random number in the HTML
+  function updateRandomNumber() {
+      var randomNumberSpan = document.getElementById("randomNumber-{{ section.id }}");
+      var randomNumber = getRandomNumber({{ section.settings.fomo_min }}, {{ section.settings.fomo_max }}); // Change the range as needed
+      randomNumberSpan.textContent = randomNumber;
+  }
+
+  // Update the random number every 3 seconds (adjust the interval as needed)
+  setInterval(updateRandomNumber, {{ section.settings.fomo_speed | append: "000" }});
+</script>
+
+<div class="fomo-section section-{{ section.id }}-padding{% unless section.settings.layout == 'full_bleed' %} page-width{% endunless %}">
+  <div class="gradient color-{{ section.settings.color_scheme }} lk-fomo-buy">
+    <div class="live-circle-{{section.id}} hs-pill-{{section.id}}" style="display:block;"></div>
+    <span class="message-buy">
+      {% if section.settings.fomo_text_before != blank %}{{ section.settings.fomo_text_before | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}{% endif -%}
+      <span id="randomNumber-{{ section.id }}" {% if section.settings.number_bold %}style="font-weight: bold;padding:0 2px;"{% endif %}>
+        {{- section.settings.fomo_min | plus: 2 -}}
+      </span>{{ section.settings.fomo_text_after | replace: '[', '<span class="lumin-text__fancy1">' | replace: ']', '</span>' | replace: '((', '<span class="lumin-text__fancy2">' | replace: '))', '</span>' }}
+    </span>
+  </div>
+</div>
+
+<style>
+    :root { --color-pills: {{ section.settings.pill_color.red }}, {{ section.settings.pill_color.green }}, {{ section.settings.pill_color.blue }}; }
+    .fomo-section {
+        width: 100%;
+        box-sizing: border-box;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .fomo-block-section {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    .shopify-section[id$="__main"] {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .shopify-section[id$="__main"] + .fomo-block-section {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    #shopify-section-{{ section.id }} .lk-fomo-buy {
+        display: flex;
+        align-items: center;
+        justify-content: {{section.settings.text_alignment}};
+        padding: 2rem 2.5rem !important;
+        margin: 0 auto 1rem !important;
+        width: 100%;
+        max-width: 100%;
+        min-height: 5.5rem !important;
+        font-size: 15px;
+        line-height: 1.5;
+        box-sizing: border-box;
+        {% if section.settings.layout == 'grid' %}border-radius:{{ section.settings.fomo_border }}px;{% endif %}
+        border:1px solid {{ section.settings.fomo_border_color }};
+    }
+      #shopify-section-{{ section.id }} .lk-fomo-buy p {
+        margin: 0;
+    }
+    #shopify-section-{{ section.id }} .message-buy {
+        letter-spacing: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        font-weight: 500;
+    }
+    #shopify-section-{{ section.id }} .lk-fomo-buy .lumin-text__fancy1,
+    #shopify-section-{{ section.id }} .lk-fomo-buy .lumin-text__fancy1 * {
+        background: none !important;
+        background-image: none !important;
+        -webkit-background-clip: unset !important;
+        background-clip: unset !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+      .live-circle-{{section.id}} {
+        border-radius: 50%;
+        display: inline-block;
+        padding: 0;
+        width: 15px;
+        min-width: 15px;
+        height: 15px;
+        margin-right: 0.85rem;
+        box-shadow: 0 0 0 0 rgba(var(--color-pills), 0.7);
+        transform: scale(1);
+        animation: 1.5s infinite pulsegate;
+        transition: opacity .35s ease-in-out;
+        background-color: rgba(var(--color-pills), 1);
+    }
+    .hs-pill-{{section.id}} {
+        position: relative;
+        pointer-events: none;
+        padding: 0;
+        border-radius: 0.625rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* min-width: max-content;
+        background-color: rgba(var(--color-pills), 1);*/
+        color: rgba(var(--color-pills), 0.5);
+        border: 1px solid rgba(var(--color-background), 1);
+        z-index: 1;
+        font-weight: 500;
+        line-height: 1;
+        font-size: 1rem;
+    }
+    @keyframes pulsegate {
+      0% {
+          transform: scale(.95);
+          box-shadow: 0 0 0 0 rgba(var(--color-pills), 0.6);
+      }
+
+      70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 3px rgba(236,0,140,0);
+      }
+
+      100% {
+          transform: scale(.95);
+          box-shadow: 0 0 0 0 rgba(236,0,140,0);
+      }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Fomo Block",
+  "tag": "section",
+  "class": "section fomo-block-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "options": [
+        {
+          "value": "full_bleed",
+          "label": "Full Width"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "full_bleed",
+      "label": "Layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "pill_color",
+      "label": "Circle Color",
+      "default": "#F05D5E"
+    },
+    {
+      "type": "range",
+      "id": "fomo_border",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Corner Radius",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "fomo_border_color",
+      "label": "Border Color",
+      "default": "#efefef"
+    },
+    {
+      "type": "range",
+      "id": "fomo_min",
+      "label": "Number Minimum",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "fomo_max",
+      "label": "Number Maximum",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "fomo_speed",
+      "label": "Number Speed",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "Sec",
+      "default": 3
+    },
+    {
+      "type": "inline_richtext",
+      "id": "fomo_text_before",
+      "label": "Fomo Text Before",
+      "default": "Some text"
+    },
+    {
+      "type": "checkbox",
+      "id": "number_bold",
+      "label": "Bold Number",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "fomo_text_after",
+      "label": "Fomo Text After",
+      "default": "People viewing this product"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "label": "Content Alignment"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top-Bottom",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Left-Right",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fomo Block"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  (function () {
+    function placeFomoStrip() {
+      var fomoSection = document.getElementById('shopify-section-{{ section.id }}');
+      if (!fomoSection) return;
+
+      var guarantees = document.querySelector('[id$="__ss_guarantees_WcT7i9"]');
+      var mainProduct = document.querySelector('section[id^="MainProduct-"]');
+      var anchor = guarantees || mainProduct;
+      if (!anchor) return;
+
+      var parent = anchor.parentElement;
+      if (!parent) return;
+
+      if (anchor.nextElementSibling !== fomoSection) {
+        anchor.insertAdjacentElement('afterend', fomoSection);
+      }
+
+      fomoSection.style.marginTop = '0';
+      fomoSection.style.paddingTop = '0';
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', placeFomoStrip);
+    } else {
+      placeFomoStrip();
+    }
+
+    document.addEventListener('shopify:section:load', function (event) {
+      if (event.detail.sectionId === '{{ section.id }}') {
+        placeFomoStrip();
+      }
+    });
+  })();
+</script>

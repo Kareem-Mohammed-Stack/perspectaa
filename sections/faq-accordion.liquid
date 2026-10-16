@@ -1,0 +1,475 @@
+{%- comment -%}
+  Creative & Clean FAQ Accordion Section
+  Modern, high-converting interactive FAQ section with smooth expand/collapse animations.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .faq-section-wrapper {
+    background: {{ section.settings.bg_color | default: '#ffffff' }};
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .faq-container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding-left: clamp(16px, 3vw, 32px);
+    padding-right: clamp(16px, 3vw, 32px);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .faq-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px auto;
+  }
+
+  .faq-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 9999px;
+    padding: 10px 24px !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em;
+    color: #000000 !important;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .faq-pill-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #000000;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    animation: faq-pulse 2s infinite ease-in-out;
+  }
+
+  @keyframes faq-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  .faq-heading {
+    font-size: clamp(34px, 4.5vw, 50px) !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em;
+    color: #0f172a !important;
+    margin: 0 0 16px 0 !important;
+  }
+
+  .faq-subheading {
+    font-size: clamp(17px, 1.8vw, 21px) !important;
+    line-height: 1.6 !important;
+    color: #334155 !important;
+    margin: 0 !important;
+    font-weight: 500 !important;
+  }
+
+  /* Accordion List */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 0;
+  }
+
+  .faq-item {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.04);
+  }
+
+  .faq-item:hover {
+    border-color: rgba(0, 0, 0, 0.32);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .faq-item.is-open {
+    border-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.14);
+  }
+
+  .faq-question-btn {
+    width: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(20px, 2.4vw, 28px) clamp(22px, 2.6vw, 32px) !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: left;
+    cursor: pointer;
+    font-size: clamp(19px, 2.1vw, 24px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.35 !important;
+    color: #0f172a !important;
+    transition: color 0.2s ease;
+    gap: 20px;
+    text-transform: none !important;
+  }
+
+  .faq-question-btn span:first-child {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+    line-height: inherit !important;
+  }
+
+  .faq-question-btn:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: #000000 !important;
+  }
+
+  .faq-item.is-open .faq-question-btn {
+    color: #000000 !important;
+  }
+
+  .faq-icon-indicator {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.18) 100%);
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    color: #000000 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .faq-icon-indicator svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    margin: 0 auto;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  .faq-item:hover .faq-icon-indicator {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.26) 100%);
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .faq-item.is-open .faq-icon-indicator {
+    transform: rotate(45deg);
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .faq-answer-pane {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+    padding-left: clamp(22px, 2.6vw, 32px);
+    padding-right: clamp(22px, 2.6vw, 32px);
+  }
+
+  .faq-item.is-open .faq-answer-pane {
+    max-height: 800px;
+    padding-bottom: clamp(20px, 2.4vw, 28px);
+  }
+
+  .faq-answer-content {
+    font-size: clamp(17px, 1.7vw, 20px) !important;
+    line-height: 1.75 !important;
+    color: #1e293b !important;
+    font-weight: 500 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 20px;
+  }
+
+  .faq-answer-content p,
+  .faq-answer-content span,
+  .faq-answer-content div {
+    margin: 0 0 12px 0;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+    font-weight: inherit !important;
+  }
+  .faq-answer-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .faq-header {
+      margin-bottom: 32px;
+    }
+    .faq-list {
+      gap: 14px;
+      margin-bottom: 0;
+    }
+    .faq-item {
+      border-radius: 18px;
+    }
+    .faq-question-btn {
+      padding: 18px 20px !important;
+      font-size: 18.5px !important;
+      gap: 14px;
+    }
+    .faq-answer-pane {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .faq-answer-content {
+      font-size: 16px !important;
+      line-height: 1.65;
+    }
+    .faq-icon-indicator {
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+      min-height: 38px !important;
+    }
+    .faq-icon-indicator svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="faq-section-wrapper section-{{ section.id }}-padding" id="FaqSection-{{ section.id }}">
+  <div class="faq-container">
+    
+    <!-- Section Header -->
+    <div class="faq-header">
+      {%- if section.settings.badge != blank -%}
+        <div class="faq-pill-badge">
+          <span class="faq-pill-dot"></span>
+          <span>{{ section.settings.badge }}</span>
+        </div>
+      {%- endif -%}
+
+      <h2 class="faq-heading">
+        {{ section.settings.heading | default: 'Frequently Asked Questions' }}
+      </h2>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="faq-subheading">
+          {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Accordion Question List -->
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        <div class="faq-item {% if forloop.first and section.settings.open_first %}is-open{% endif %}" {{ block.shopify_attributes }}>
+          <button type="button" class="faq-question-btn" aria-expanded="{% if forloop.first and section.settings.open_first %}true{% else %}false{% endif %}">
+            <span>{{ block.settings.question }}</span>
+            <span class="faq-icon-indicator" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer-pane">
+            <div class="faq-answer-content">
+              {{ block.settings.answer }}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initFaqAccordion() {
+      const section = document.querySelector('#FaqSection-{{ section.id }}');
+      if (!section) return;
+
+      const items = section.querySelectorAll('.faq-item');
+      items.forEach(item => {
+        const btn = item.querySelector('.faq-question-btn');
+        if (!btn) return;
+
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+
+          // Close other items
+          items.forEach(other => {
+            if (other !== item) {
+              other.classList.remove('is-open');
+              const otherBtn = other.querySelector('.faq-question-btn');
+              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          // Toggle current
+          if (isOpen) {
+            item.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFaqAccordion);
+    } else {
+      initFaqAccordion();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.popup"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background",
+      "default": "#f8fafc"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Text",
+      "default": "✦ CLEAR ANSWERS, ZERO GUESSWORK"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Quick answers to everything you need to know about our products, shipping, and returns."
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Open First Item by Default",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What kind of products does Perspectaa offer?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Perspectaa specializes in intelligent lifestyle hardware, ranging from ambient smart lighting and acoustic tech to wellness and everyday innovation.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What kind of products does Perspectaa offer?",
+            "answer": "<p>Perspectaa specializes in intelligent lifestyle hardware, ranging from ambient smart lighting and acoustic tech to wellness and everyday innovation.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does shipping take and how do I track my order?",
+            "answer": "<p>Orders are dispatched within 24-48 business hours with live tracking sent to your email.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>All eligible items can be returned within 14 days of delivery. See our Return and Refund Policy for details.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{% doc %}
+Renders a single landing metafield image or video.
+@param {object} image - Image or video file from the metafield list
+@param {object} product - The product being rendered
+@param {number} index - 1-based position in the list
+@param {string} [loading] - Image loading attribute
+@example
+{% render 'landing-image-item', image: image, product: product, index: forloop.index, loading: 'lazy' %}
+{% enddoc %}
+
+{% liquid
+  assign media_width = image.width | default: image.preview_image.width
+  assign media_height = image.height | default: image.preview_image.height
+  assign is_portrait = false
+  if image.media_type == 'video'
+    assign is_portrait = true
+  elsif image.aspect_ratio != blank and image.aspect_ratio < 1
+    assign is_portrait = true
+  elsif media_height != blank and media_width != blank and media_height > media_width
+    assign is_portrait = true
+  endif
+%}
+
+<div class="landing-image{% if is_portrait %} landing-image--portrait{% endif %}{% if image.media_type == 'video' %} landing-image--video{% endif %}">
+  {% if image.media_type == 'video' %}
+    {{
+      image
+      | video_tag:
+        image_size: '1100x',
+        controls: true,
+        class: 'landing-image__media'
+    }}
+  {% else %}
+    <img
+      class="landing-image__media"
+      src="{{ image | image_url: width: 2000 }}"
+      alt="{{ product.title | escape }} - Landing Image {{ index }}"
+      loading="{{ loading | default: 'lazy' }}"
+      width="{{ image.width }}"
+      height="{{ image.height }}"
+    >
+  {% endif %}
+</div>

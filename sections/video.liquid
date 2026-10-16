@@ -1,0 +1,392 @@
+{{ 'video-section.css' | asset_url | stylesheet_tag }}
+{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign video_id = section.settings.video.id | default: section.settings.video_url.id
+  assign video_alt = section.settings.video.alt | default: section.settings.description
+  assign alt = 'sections.video.load_video' | t: description: video_alt | escape
+  assign poster = section.settings.video.preview_image | default: section.settings.cover_image
+  assign video_ratio = 0.5625
+  if section.settings.video.aspect_ratio != blank
+    assign video_ratio = section.settings.video.aspect_ratio
+  elsif poster.aspect_ratio != blank
+    assign video_ratio = poster.aspect_ratio
+  elsif poster.width != blank and poster.height != blank and poster.height != 0
+    assign video_ratio = poster.width | times: 1.0 | divided_by: poster.height
+  endif
+  assign video_portrait = false
+  assign ratio_check = video_ratio | times: 100 | round
+  if ratio_check < 100
+    assign video_portrait = true
+  endif
+  assign ratio_percent = 1 | divided_by: video_ratio | times: 100
+  assign fix_ratio = false
+  if section.settings.video != null and poster.aspect_ratio != blank and section.settings.video.aspect_ratio != blank
+    assign ratio_diff = section.settings.video.aspect_ratio | minus: poster.aspect_ratio | abs
+    if ratio_diff < 0.01 and ratio_diff > 0
+      assign fix_ratio = true
+    endif
+  endif
+  assign apply_cover = false
+  if fix_ratio
+    unless video_portrait
+      assign apply_cover = true
+    endunless
+  endif
+  assign has_copy = false
+  if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.subheading != blank
+    assign has_copy = true
+  endif
+-%}
+
+{%- capture sizes -%}
+  {% if section.settings.full_width -%}
+    100vw
+  {%- else -%}
+    (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px)
+    calc(100vw - 10rem), 100vw
+  {%- endif %}
+{%- endcapture -%}
+
+<div class="video-section-wrap color-{{ section.settings.color_scheme }} gradient">
+  <div class="video-section isolate{% if video_portrait %} video-section--portrait{% endif %}{% unless section.settings.full_width %} page-width{% endunless %} section-{{ section.id }}-padding">
+    <div class="video-section__stage">
+      <div class="video-section__layout{% if has_copy %} video-section__layout--with-copy{% endif %}">
+        {%- if has_copy -%}
+          <div class="video-section__copy">
+            {%- if section.settings.eyebrow != blank -%}
+              <p class="video-section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- unless section.settings.heading == blank -%}
+              <h2 class="video-section__heading inline-richtext {{ section.settings.heading_size }}">
+                {{
+                  section.settings.heading
+                  | replace: '[', '<span class="lumin-text__fancy1">'
+                  | replace: ']', '</span>'
+                  | replace: '((', '<span class="lumin-text__fancy2">'
+                  | replace: '))', '</span>'
+                }}
+              </h2>
+            {%- endunless -%}
+            {%- if section.settings.subheading != blank -%}
+              <div class="video-section__subheading rte">
+                {{ section.settings.subheading | newline_to_br }}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.points != blank -%}
+              {%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
+              <ul class="video-section__points list-unstyled" role="list">
+                {%- for point in points -%}
+                  {%- assign point_text = point | strip -%}
+                  {%- if point_text != blank -%}
+                    <li class="video-section__point">
+                      <span class="video-section__point-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+                      </span>
+                      <span>{{ point_text }}</span>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if section.settings.button_label != blank -%}
+              <div class="video-section__actions">
+                <a
+                  class="button video-section__button"
+                  {% if section.settings.button_link != blank %}href="{{ section.settings.button_link }}"{% else %}href="#" data-scroll-to-product{% endif %}
+                >
+                  {{ section.settings.button_label | escape }}
+                </a>
+                {%- if section.settings.button_note != blank -%}
+                  <span class="video-section__note">{{ section.settings.button_note | escape }}</span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="video-section__player">
+          <noscript>
+            <div
+              class="video-section__media{% if video_portrait %} video-section__media--portrait{% endif %}"
+              style="--ratio-percent: {{ ratio_percent }}%; --video-aspect: {{ video_ratio }};"
+            >
+              {%- if section.settings.video == null and section.settings.video_url != null -%}
+                <a
+                  href="{{ section.settings.video_url }}"
+                  class="video-section__poster media media--transparent{% if poster == null %} video-section__placeholder{% endif %}"
+                >
+                  {%- if poster != null -%}
+                    {{
+                      poster
+                      | image_url: width: 3840
+                      | image_tag: sizes: sizes, widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840', alt: alt
+                    }}
+                  {%- else -%}
+                    {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+                  {%- endif -%}
+                </a>
+              {%- else -%}
+                {{
+                  section.settings.video
+                  | video_tag: image_size: '1100x', loop: section.settings.enable_video_looping, controls: true, muted: true
+                }}
+              {%- endif -%}
+            </div>
+          </noscript>
+          <deferred-media
+            class="video-section__media deferred-media no-js-hidden gradient global-media-settings{% if section.settings.full_width %} global-media-settings--full-width{% endif %}{% if video_portrait %} video-section__media--portrait{% endif %}{% if apply_cover %} media-fit-cover{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            data-media-id="{{ video_id }}"
+            style="--ratio-percent: {{ ratio_percent }}%; --video-aspect: {{ video_ratio }};"
+          >
+            <button
+              id="Deferred-Poster-Modal-{{ video_id }}"
+              class="video-section__poster media deferred-media__poster{% if video_portrait %} media--portrait{% else %} media--landscape{% endif %}"
+              type="button"
+              aria-label="{{ alt }}"
+            >
+              {%- if poster != null -%}
+                {{
+                  poster
+                  | image_url: width: 3840
+                  | image_tag: sizes: sizes, widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840', alt: alt
+                }}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+              {%- endif -%}
+              <span class="deferred-media__poster-button motion-reduce">
+                {%- render 'icon-play' -%}
+              </span>
+            </button>
+            <template>
+              {%- if section.settings.video == null and section.settings.video_url != null -%}
+                {%- liquid
+                  assign loop = ''
+                  if section.settings.enable_video_looping
+                    assign loop = '&loop=1&playlist=' | append: video_id
+                  endif
+                -%}
+                {%- if section.settings.video_url.type == 'youtube' -%}
+                  <iframe
+                    src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1&autoplay=1&mute=1{{ loop }}"
+                    class="js-youtube"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen
+                    title="{{ section.settings.description | escape }}"
+                  ></iframe>
+                {%- else -%}
+                  <iframe
+                    src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1&muted=1{{ loop }}"
+                    class="js-vimeo"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen
+                    title="{{ section.settings.description | escape }}"
+                  ></iframe>
+                {%- endif -%}
+              {%- else -%}
+                {{
+                  section.settings.video
+                  | video_tag:
+                    image_size: '1100x',
+                    autoplay: true,
+                    loop: section.settings.enable_video_looping,
+                    controls: true,
+                    muted: true
+                }}
+              {%- endif -%}
+            </template>
+          </deferred-media>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- if section.settings.button_label != blank and section.settings.button_link == blank -%}
+  <script>
+    document.querySelectorAll('#shopify-section-{{ section.id }} [data-scroll-to-product]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var target = document.querySelector('[id^="ProductInfo-"]') || document.querySelector('[id^="MainProduct-"]');
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.popup"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.video.settings.eyebrow.label",
+      "default": "Watch the demo"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "See how it works",
+      "label": "t:sections.video.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:sections.video.settings.subheading.label",
+      "default": "Watch how red light therapy helps relieve sinus pressure — explained by an ENT specialist."
+    },
+    {
+      "type": "textarea",
+      "id": "points",
+      "label": "Key points (one per line)",
+      "default": "ENT specialist explains why red light works\n660nm red light + gentle warmth, drug-free\nJust 10 minutes, 1–2 times a day"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Get relief now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Leave empty to scroll to the add-to-cart box."
+    },
+    {
+      "type": "text",
+      "id": "button_note",
+      "label": "Text next to button",
+      "default": "14-day returns · Tracked shipping"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "t:sections.video.settings.enable_video_looping.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video.settings.header__1.content"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.video.settings.video.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video.settings.header__2.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.video.settings.paragraph.content"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "label": "t:sections.video.settings.video_url.label",
+      "info": "t:sections.video.settings.video_url.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:sections.video.settings.cover_image.label"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "t:sections.video.settings.description.label",
+      "info": "t:sections.video.settings.description.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video.settings.header__3.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.video.settings.full_width.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video.presets.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+# Shopify CLI theme configuration for perspectaa
+# Working directory: C:\Users\zezos\OneDrive\Desktop\orca\perspectaa
+
+[environments.default]
+store = "perspectaa.myshopify.com"
+path = "."

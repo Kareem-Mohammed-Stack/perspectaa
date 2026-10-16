@@ -1,0 +1,122 @@
+{% doc %}
+Renders product landing media from metafields.
+Mobile uses custom.landing_images (stacked) for every product except the DIY bracelet kit.
+Desktop uses custom.landing_desktop.
+@example
+{% render 'landing-images' %}
+{% enddoc %}
+
+{% liquid
+  assign is_bracelet = false
+  if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit'
+    assign is_bracelet = true
+  endif
+
+  assign landing_mobile = product.metafields.custom.landing_images.value
+  if landing_mobile == blank
+    assign landing_mobile = product.metafields.custom.landing_page.value
+  endif
+  assign landing_desktop = product.metafields.custom.landing_desktop.value
+
+  if is_bracelet
+    assign landing_mobile = nil
+  endif
+
+  assign desktop_stacked = false
+  if product.handle contains 'sinus'
+    assign desktop_stacked = true
+  endif
+%}
+
+{% if landing_mobile != blank %}
+  <div class="landing-images-wrapper landing-images-wrapper--stacked landing-images-wrapper--mobile medium-hide large-up-hide">
+    {% for image in landing_mobile %}
+      {% if forloop.first %}
+        {% assign landing_loading = 'eager' %}
+      {% else %}
+        {% assign landing_loading = 'lazy' %}
+      {% endif %}
+      {% render 'landing-image-item', image: image, product: product, index: forloop.index, loading: landing_loading %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if landing_desktop != blank %}
+  <div class="landing-images-wrapper landing-images-wrapper--desktop small-hide landing-images-wrapper--stacked">
+    {% for image in landing_desktop %}
+      {% if forloop.first %}
+        {% assign landing_loading = 'eager' %}
+      {% else %}
+        {% assign landing_loading = 'lazy' %}
+      {% endif %}
+      {% if desktop_stacked and forloop.first %}
+        <div class="landing-image">
+          <img
+            class="landing-image__media"
+            src="{{ 'sinus-landing-hero.jpg' | asset_url }}"
+            alt="{{ product.title | escape }} - Landing Image {{ forloop.index }}"
+            loading="{{ landing_loading }}"
+            width="1024"
+            height="571"
+          >
+        </div>
+      {% else %}
+        {% render 'landing-image-item', image: image, product: product, index: forloop.index, loading: landing_loading %}
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if landing_mobile != blank or landing_desktop != blank %}
+  <style>
+    .landing-images-wrapper {
+      width: 100%;
+      max-width: 100%;
+      margin: 1.25rem 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-sizing: border-box;
+    }
+
+    @media screen and (max-width: 749px) {
+      .landing-images-wrapper {
+        margin: 1rem 0;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (min-width: 750px) {
+      .landing-images-wrapper:not(.landing-images-wrapper--stacked) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .landing-images-wrapper:not(.landing-images-wrapper--stacked) .landing-image--video {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .landing-image {
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .landing-image__media {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      object-fit: contain;
+      object-position: center;
+    }
+  </style>
+{% endif %}

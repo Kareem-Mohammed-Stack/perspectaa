@@ -1,0 +1,780 @@
+{% comment %}
+  Custom Bundle & Save + Cross-sell for DIY Fantasy K-Pop Charm Bracelet Kit
+  Scoped strictly to this product handle so other products are unaffected.
+{% endcomment %}
+{%- if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit' -%}
+  {%- assign main_variant_id = product.selected_or_first_available_variant.id -%}
+  {%- assign companion_product = all_products['storybook-favourites-advent-calendar'] -%}
+  {%- assign gift_bundle = all_products['complete-the-gift'] -%}
+  {%- assign companion_variant_id = companion_product.selected_or_first_available_variant.id | default: 46051099443379 -%}
+  {%- assign companion_image = companion_product.featured_image | default: 'product-2-lavendar.jpg' -%}
+  {%- assign stitch_bundle_id = 46051100393651 -%}
+  {%- assign pooh_bundle_id = 46051100426419 -%}
+  {%- if gift_bundle != blank -%}
+    {%- for variant in gift_bundle.variants -%}
+      {%- assign option_down = variant.title | downcase -%}
+      {%- if option_down contains 'stitch' -%}
+        {%- assign stitch_bundle_id = variant.id -%}
+      {%- elsif option_down contains 'pooh' -%}
+        {%- assign pooh_bundle_id = variant.id -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  <div class="kpop-bundle-wrapper" id="KpopBundleWrapper">
+    <!-- Choose Your Offer Header -->
+    <div class="kpop-bundle-header">
+      <h3 class="kpop-bundle-heading">Choose your offer</h3>
+    </div>
+
+    <!-- Bundle Options List -->
+    <div class="kpop-bundle-tiers" role="radiogroup" aria-label="Bundle Options">
+      <!-- Tier 1: Buy 1 (Default Selected) -->
+      <div class="kpop-bundle-card is-selected" data-quantity="1" data-price="29.99" data-compare="60.00" role="radio" aria-checked="true" tabindex="0">
+        <div class="kpop-bundle-radio-circle">
+          <span class="kpop-bundle-radio-dot"></span>
+        </div>
+        <div class="kpop-bundle-card-left">
+          <div class="kpop-bundle-title-row">
+            <span class="kpop-bundle-card-title">Buy 1</span>
+          </div>
+          <span class="kpop-bundle-card-subtitle">Free Shipping</span>
+        </div>
+        <div class="kpop-bundle-card-right">
+          <span class="kpop-bundle-card-price">$29.99</span>
+        </div>
+      </div>
+
+      <!-- Tier 2: Buy 2 -->
+      <div class="kpop-bundle-card" data-quantity="2" data-price="54.99" data-compare="120.00" role="radio" aria-checked="false" tabindex="0">
+        <div class="kpop-bundle-radio-circle">
+          <span class="kpop-bundle-radio-dot"></span>
+        </div>
+        <div class="kpop-bundle-card-left">
+          <div class="kpop-bundle-title-row">
+            <span class="kpop-bundle-card-title">Buy 2</span>
+            <span class="kpop-bundle-discount-badge">Save 10%</span>
+          </div>
+          <span class="kpop-bundle-card-subtitle">Free Shipping</span>
+        </div>
+        <div class="kpop-bundle-card-right">
+          <span class="kpop-bundle-card-price">$54.99</span>
+          <s class="kpop-bundle-card-compare">$120.00</s>
+        </div>
+      </div>
+
+      <!-- Tier 3: Buy 3 -->
+      <div class="kpop-bundle-card" data-quantity="3" data-price="79.99" data-compare="180.00" role="radio" aria-checked="false" tabindex="0">
+        <div class="kpop-bundle-corner-badge">Best value</div>
+        <div class="kpop-bundle-radio-circle">
+          <span class="kpop-bundle-radio-dot"></span>
+        </div>
+        <div class="kpop-bundle-card-left">
+          <div class="kpop-bundle-title-row">
+            <span class="kpop-bundle-card-title">Buy 3</span>
+            <span class="kpop-bundle-discount-badge">Save 20%</span>
+          </div>
+          <span class="kpop-bundle-card-subtitle">Free Shipping</span>
+        </div>
+        <div class="kpop-bundle-card-right">
+          <span class="kpop-bundle-card-price">$79.99</span>
+          <s class="kpop-bundle-card-compare">$180.00</s>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Add to cart Button -->
+    <button type="button" class="kpop-bundle-btn kpop-bundle-main-atc" id="KpopMainAtcButton">
+      <span class="kpop-btn-text">Add to cart</span>
+      <span class="kpop-btn-loader" style="display:none;">
+        <svg class="kpop-spinner" viewBox="0 0 50 50">
+          <circle class="kpop-spinner-path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+        </svg>
+      </span>
+    </button>
+
+    <!-- Cross-Sell: People usually buy these two together -->
+    <div class="kpop-cross-sell-box">
+      <h4 class="kpop-cross-sell-heading">People usually buy these two together</h4>
+
+      <div class="kpop-cross-sell-product-row">
+        <!-- Item 1: Main Product Thumbnail -->
+        <div class="kpop-cross-sell-thumb-box">
+          <img
+            src="{{ product.featured_image | image_url: width: 160 }}"
+            alt="{{ product.title | escape }}"
+            loading="lazy"
+            class="kpop-cross-sell-thumb"
+            width="72"
+            height="72"
+          >
+        </div>
+
+        <span class="kpop-cross-sell-plus">+</span>
+
+        <!-- Item 2: Companion Calendar Thumbnail -->
+        <div class="kpop-cross-sell-thumb-box">
+          <img
+            id="KpopCompanionThumb"
+            src="https://cdn.shopify.com/s/files/1/0758/3013/2915/files/product-2-lavendar.jpg?v=1789661112"
+            alt="Storybook Favourites Advent Calendar"
+            loading="lazy"
+            class="kpop-cross-sell-thumb"
+            width="72"
+            height="72"
+          >
+        </div>
+
+        <!-- Cross-sell Details -->
+        <div class="kpop-cross-sell-details">
+          <div class="kpop-cross-sell-title">Charm kit + storybook calendar</div>
+          <div class="kpop-cross-sell-price">{% if gift_bundle != blank %}{{ gift_bundle.price | money }}{% else %}$49.99{% endif %}</div>
+        </div>
+      </div>
+
+      <!-- Variant Chips (Stitch / Pooh) — IDs are Complete the Gift bundle variants -->
+      <div class="kpop-cross-sell-variants">
+        <button
+          type="button"
+          class="kpop-variant-chip is-active"
+          data-variant-id="{{ stitch_bundle_id }}"
+          data-title="Stitch"
+          data-image="https://cdn.shopify.com/s/files/1/0758/3013/2915/files/product-2-lavendar.jpg?v=1789661112"
+        >
+          Stitch
+        </button>
+        <button
+          type="button"
+          class="kpop-variant-chip"
+          data-variant-id="{{ pooh_bundle_id }}"
+          data-title="Pooh"
+          data-image="https://cdn.shopify.com/s/files/1/0758/3013/2915/files/proudct-2-white.jpg?v=1789661113"
+        >
+          Pooh
+        </button>
+      </div>
+
+      <!-- ADD BOTH TO CART Button -->
+      <button type="button" class="kpop-bundle-btn kpop-cross-sell-btn" id="KpopBothAtcButton">
+        <span class="kpop-btn-text">Add both to cart</span>
+        <span class="kpop-btn-loader" style="display:none;">
+          <svg class="kpop-spinner" viewBox="0 0 50 50">
+            <circle class="kpop-spinner-path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- Customer Social Proof / 14-Day Guarantee Badge -->
+    <div class="kpop-bundle-social-proof">
+      <img
+        src="{{ '14-day.png' | asset_url }}"
+        onerror="this.onerror=null; this.src='{{ 'payment-trust-badges.png' | asset_url }}';"
+        alt="Loved by 500+ customers. 14 Day Money Back Guarantee"
+        width="771"
+        height="324"
+        loading="lazy"
+      >
+    </div>
+  </div>
+
+  <style>
+    /* ==========================================================
+       K-Pop Charm Bundle Scoped Styles
+       Clean Black & White aesthetic matching the reference offer
+       ========================================================== */
+    /* Hide the redundant standalone price on this product so offer is the hero */
+    .product__info-container .price,
+    .product__info-container .price--large,
+    .product__info-container > .price {
+      display: none !important;
+    }
+
+    .kpop-bundle-wrapper {
+      margin: 1.2rem 0 1.5rem 0;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    .kpop-bundle-wrapper * {
+      box-sizing: border-box;
+    }
+
+    /* Header: "Choose your offer" */
+    .kpop-bundle-header {
+      display: flex;
+      align-items: center;
+      margin: 1.2rem 0 0.85rem 0;
+    }
+
+    .kpop-bundle-divider-line {
+      display: none;
+    }
+
+    .kpop-bundle-heading {
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    /* Tiers Container */
+    .kpop-bundle-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    /* Individual Card */
+    .kpop-bundle-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      background: #ffffff;
+      color: #111111;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .kpop-bundle-card:hover {
+      border-color: #9ca3af;
+      background: #fafafa;
+    }
+
+    /* Selected Card State */
+    .kpop-bundle-card.is-selected {
+      border: 2px solid #000000 !important;
+      background: #ffffff !important;
+      box-shadow: none !important;
+    }
+
+    /* Custom Radio Circle */
+    .kpop-bundle-radio-circle {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      margin-right: 14px;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .kpop-bundle-card.is-selected .kpop-bundle-radio-circle {
+      border-color: #000000 !important;
+      background: #ffffff !important;
+    }
+
+    .kpop-bundle-radio-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #000000;
+      opacity: 0;
+      transform: scale(0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .kpop-bundle-card.is-selected .kpop-bundle-radio-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Card Content: Left */
+    .kpop-bundle-card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .kpop-bundle-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpop-bundle-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111111;
+    }
+
+    /* Pill Badges ("Save 10%", "Save 20%") */
+    .kpop-bundle-discount-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ebebeb;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .kpop-bundle-card-subtitle {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #6b7280;
+      line-height: 1.2;
+    }
+
+    /* Card Content: Right */
+    .kpop-bundle-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 1px;
+    }
+
+    .kpop-bundle-card-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .kpop-bundle-card-compare {
+      font-size: 14px;
+      font-weight: 400;
+      color: #6b7280;
+      text-decoration: line-through;
+      line-height: 1.2;
+    }
+
+    /* Corner Ribbon: "Best value" */
+    .kpop-bundle-corner-badge {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      z-index: 2;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #111111;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+    }
+
+    /* Add to Cart Button */
+    .kpop-bundle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 52px;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 999px;
+      background: #000000;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      cursor: pointer;
+      box-shadow: none;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      outline: none;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    .kpop-bundle-btn:hover:not([disabled]) {
+      background: #222222;
+      transform: translateY(-1px);
+    }
+
+    .kpop-bundle-btn:active:not([disabled]) {
+      background: #000000;
+      transform: translateY(1px);
+    }
+
+    .kpop-bundle-btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Cross-sell Box ("People usually buy these two together") */
+    .kpop-cross-sell-box {
+      width: 100%;
+      margin: 18px 0 14px 0;
+      padding: 16px 18px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 14px;
+      background: #ffffff;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    .kpop-cross-sell-heading {
+      margin: 0 0 12px 0;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+    }
+
+    .kpop-cross-sell-product-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpop-cross-sell-thumb-box {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kpop-cross-sell-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .kpop-cross-sell-plus {
+      flex-shrink: 0;
+      color: #111111;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .kpop-cross-sell-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kpop-cross-sell-title {
+      margin: 0;
+      color: #111111;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .kpop-cross-sell-price {
+      margin: 2px 0 0;
+      color: #111111;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Variant selection chips (Stitch / Pooh) */
+    .kpop-cross-sell-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .kpop-variant-chip {
+      appearance: none;
+      margin: 0;
+      padding: 6px 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #111111;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+      line-height: 1.2;
+    }
+
+    .kpop-variant-chip:hover {
+      border-color: #111111;
+    }
+
+    .kpop-variant-chip.is-active {
+      border-color: #000000;
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .kpop-cross-sell-btn {
+      margin-top: 10px;
+    }
+
+    /* Social Proof / Guarantee Badge */
+    .kpop-bundle-social-proof {
+      margin: 1.25rem auto 0.75rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .kpop-bundle-social-proof img {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    /* Loader Spinner */
+    .kpop-spinner {
+      animation: kpop-rotate 2s linear infinite;
+      width: 22px;
+      height: 22px;
+    }
+
+    .kpop-spinner-path {
+      stroke: #ffffff;
+      stroke-linecap: round;
+      animation: kpop-dash 1.5s ease-in-out infinite;
+    }
+
+    @keyframes kpop-rotate {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes kpop-dash {
+      0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+      }
+      100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      let selectedQuantity = 1;
+      let selectedBundleVariant = '{{ stitch_bundle_id }}';
+      const mainVariantId = '{{ main_variant_id }}';
+
+      document.addEventListener('DOMContentLoaded', initKpopBundle);
+      if (document.readyState === 'interactive' || document.readyState === 'complete') {
+        initKpopBundle();
+      }
+
+      function initKpopBundle() {
+        const wrapper = document.getElementById('KpopBundleWrapper');
+        if (!wrapper || wrapper.dataset.initialized === 'true') return;
+        wrapper.dataset.initialized = 'true';
+
+        // 1. Tier selection handling
+        const cards = wrapper.querySelectorAll('.kpop-bundle-card');
+        cards.forEach((card) => {
+          card.addEventListener('click', function () {
+            cards.forEach((c) => {
+              c.classList.remove('is-selected');
+              c.setAttribute('aria-checked', 'false');
+            });
+            card.classList.add('is-selected');
+            card.setAttribute('aria-checked', 'true');
+            selectedQuantity = parseInt(card.dataset.quantity, 10) || 1;
+
+            // Update underlying form quantity input if present
+            const mainForm = document.querySelector('product-form form');
+            if (mainForm) {
+              let qtyInput = mainForm.querySelector('input[name="quantity"]');
+              if (!qtyInput) {
+                qtyInput = document.createElement('input');
+                qtyInput.type = 'hidden';
+                qtyInput.name = 'quantity';
+                mainForm.appendChild(qtyInput);
+              }
+              qtyInput.value = selectedQuantity;
+            }
+          });
+        });
+
+        // 2. Variant chip selection (Stitch / Pooh)
+        const chips = wrapper.querySelectorAll('.kpop-variant-chip');
+        chips.forEach((chip) => {
+          chip.addEventListener('click', function () {
+            chips.forEach((c) => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+            selectedBundleVariant = chip.dataset.variantId;
+            const companionImg = document.getElementById('KpopCompanionThumb');
+            if (companionImg && chip.dataset.image) {
+              companionImg.src = chip.dataset.image;
+            }
+          });
+        });
+
+        // 3. Main ADD TO CART Button Click
+        const mainAtcBtn = document.getElementById('KpopMainAtcButton');
+        if (mainAtcBtn) {
+          mainAtcBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            setBtnLoading(mainAtcBtn, true);
+
+            addItemsToCart([
+              {
+                id: mainVariantId,
+                quantity: selectedQuantity
+              }
+            ])
+              .then((data) => {
+                handleCartResponse(data);
+              })
+              .catch((err) => {
+                console.error('Cart add error:', err);
+                alert('Could not add to cart. Please try again.');
+              })
+              .finally(() => {
+                setBtnLoading(mainAtcBtn, false);
+              });
+          });
+        }
+
+        // 4. Cross-Sell ADD BOTH TO CART Button Click
+        const bothAtcBtn = document.getElementById('KpopBothAtcButton');
+        if (bothAtcBtn) {
+          bothAtcBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            setBtnLoading(bothAtcBtn, true);
+
+            addItemsToCart([
+              {
+                id: selectedBundleVariant,
+                quantity: 1
+              }
+            ])
+              .then((data) => {
+                handleCartResponse(data);
+              })
+              .catch((err) => {
+                console.error('Cart add error:', err);
+                alert('Could not add items to cart. Please try again.');
+              })
+              .finally(() => {
+                setBtnLoading(bothAtcBtn, false);
+              });
+          });
+        }
+      }
+
+      function setBtnLoading(btn, isLoading) {
+        if (!btn) return;
+        const textSpan = btn.querySelector('.kpop-btn-text');
+        const loaderSpan = btn.querySelector('.kpop-btn-loader');
+        if (isLoading) {
+          btn.disabled = true;
+          if (textSpan) textSpan.style.display = 'none';
+          if (loaderSpan) loaderSpan.style.display = 'inline-block';
+        } else {
+          btn.disabled = false;
+          if (textSpan) textSpan.style.display = 'inline-block';
+          if (loaderSpan) loaderSpan.style.display = 'none';
+        }
+      }
+
+      function addItemsToCart(items) {
+        const cartDrawer = document.querySelector('cart-drawer');
+        const sectionsToRender = cartDrawer && typeof cartDrawer.getSectionsToRender === 'function'
+          ? cartDrawer.getSectionsToRender().map((s) => s.id).join(',')
+          : 'cart-drawer,cart-icon-bubble';
+        const root = window.Shopify && window.Shopify.routes ? window.Shopify.routes.root : '/';
+
+        return fetch(root + 'cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: JSON.stringify({
+            items: items,
+            sections: sectionsToRender,
+            sections_url: window.location.pathname
+          })
+        }).then((res) => {
+          return res.json().then((json) => {
+            if (!res.ok || json.status) return Promise.reject(json);
+            return json;
+          });
+        });
+      }
+
+      function handleCartResponse(data) {
+        const cartDrawer = document.querySelector('cart-drawer');
+        if (!cartDrawer) {
+          window.location.href = window.Shopify && window.Shopify.routes ? window.Shopify.routes.root + 'cart' : '/cart';
+          return;
+        }
+
+        cartDrawer.classList.remove('is-empty');
+        const drawerInner = cartDrawer.querySelector('.drawer__inner');
+        if (drawerInner) drawerInner.classList.remove('is-empty');
+
+        if (typeof publish === 'function' && typeof PUB_SUB_EVENTS !== 'undefined') {
+          publish(PUB_SUB_EVENTS.cartUpdate, {
+            source: 'kpop-bundle',
+            cartData: data
+          });
+        }
+
+        if (typeof cartDrawer.renderContents === 'function' && data.sections) {
+          cartDrawer.renderContents(data);
+          return;
+        }
+
+        if (typeof cartDrawer.open === 'function') cartDrawer.open();
+      }
+    })();
+  </script>
+{%- endif -%}

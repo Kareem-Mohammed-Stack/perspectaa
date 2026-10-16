@@ -1,0 +1,53 @@
+{% comment %}
+  Adds the main product to the header menu.
+  Accepts:
+  - context: {String} 'desktop' or 'drawer'
+{% endcomment %}
+{%- liquid
+  assign nav_product = all_products['diy-k-pop-demon-hunters-inspired-charm-bracelet-kit']
+  assign nav_label = 'K-Pop Charm Bracelet Kit'
+  assign nav_url = '/products/diy-k-pop-demon-hunters-inspired-charm-bracelet-kit'
+  if nav_product != blank
+    assign nav_url = nav_product.url
+  endif
+  assign already_in_menu = false
+  if section.settings.menu != blank
+    for link in section.settings.menu.links
+      if link.title == nav_label or link.url contains 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit'
+        assign already_in_menu = true
+      endif
+      for childlink in link.links
+        if childlink.title == nav_label or childlink.url contains 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit'
+          assign already_in_menu = true
+        endif
+      endfor
+    endfor
+  endif
+-%}
+{%- if already_in_menu == false -%}
+  {%- if context == 'drawer' -%}
+    <li>
+      <a
+        id="HeaderDrawer-main-product"
+        href="{{ nav_url }}"
+        class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit' %} menu-drawer__menu-item--active{% endif %}"
+        {% if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit' %}aria-current="page"{% endif %}
+      >
+        {{ nav_label }}
+      </a>
+    </li>
+  {%- else -%}
+    <li>
+      <a
+        id="HeaderMenu-main-product"
+        href="{{ nav_url }}"
+        class="header__menu-item list-menu__item link link--text focus-inset"
+        {% if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit' %}aria-current="page"{% endif %}
+      >
+        <span{% if product.handle == 'diy-k-pop-demon-hunters-inspired-charm-bracelet-kit' %} class="header__active-menu-item"{% endif %}>
+          {{ nav_label }}
+        </span>
+      </a>
+    </li>
+  {%- endif -%}
+{%- endif -%}

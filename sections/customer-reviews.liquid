@@ -1,0 +1,564 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .reviews-marquee-section {
+    background-color: {{ section.settings.bg_color | default: '#0a0e1a' }};
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .reviews-header-container {
+    max-width: 900px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .reviews-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #18328E;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 9999px;
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #60a5fa;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .reviews-badge-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #3b82f6;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #3b82f6;
+  }
+
+  .reviews-main-heading {
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: {{ section.settings.text_color | default: '#121212' }};
+    margin: 0 0 0.85rem 0;
+  }
+
+  .reviews-sub-heading {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.6;
+    color: #6b7280;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* Marquee Containers */
+  .reviews-marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0.5rem 0;
+  }
+
+  /* Left/Right Gradient Fade Masks */
+  {% if section.settings.enable_fade %}
+  .reviews-marquee-wrapper::before,
+  .reviews-marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(40px, 8vw, 140px);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .reviews-marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, {{ section.settings.bg_color | default: '#0a0e1a' }}, transparent);
+  }
+
+  .reviews-marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, {{ section.settings.bg_color | default: '#0a0e1a' }}, transparent);
+  }
+  {% endif %}
+
+  .marquee-row {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    width: 100%;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    will-change: transform;
+    animation: marquee-scroll-left var(--marquee-speed, 35s) linear infinite;
+  }
+
+  .marquee-track--reverse {
+    animation: marquee-scroll-right var(--marquee-speed, 35s) linear infinite;
+  }
+
+  {% if section.settings.pause_on_hover %}
+  .reviews-marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  {% endif %}
+
+  @keyframes marquee-scroll-left {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marquee-scroll-right {
+    0% {
+      transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .marquee-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  /* Testimonial Card */
+  .review-marquee-card {
+    width: clamp(240px, 22vw, 300px);
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: none;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .review-marquee-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .review-card-stars {
+    color: #FFB800;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .review-card-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #121212;
+    margin: 0 0 1.5rem 0;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .review-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 -1.4rem -1.25rem;
+    padding: 1rem 1.4rem 1.1rem;
+    background-color: #F3F4F6;
+    border-top: 0;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .review-avatar-circle {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .review-author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .review-author-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #121212;
+    margin: 0;
+  }
+
+  .review-buyer-badge {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 400;
+  }
+
+  /* Preset Avatar Color Themes */
+  .avatar-theme-1 { background: linear-gradient(135deg, #6366f1, #a855f7); }
+  .avatar-theme-2 { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+  .avatar-theme-3 { background: linear-gradient(135deg, #10b981, #3b82f6); }
+  .avatar-theme-4 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .avatar-theme-5 { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+  .avatar-theme-6 { background: linear-gradient(135deg, #14b8a6, #0ea5e9); }
+  .avatar-theme-7 { background: linear-gradient(135deg, #eab308, #f97316); }
+  .avatar-theme-8 { background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+{%- endstyle -%}
+
+<div class="reviews-marquee-section section-{{ section.id }}-padding" id="Testimonials-{{ section.id }}">
+  <!-- Section Header -->
+  <div class="reviews-header-container">
+    {%- if section.settings.badge != blank -%}
+      <div class="reviews-badge-pill">
+        <span class="reviews-badge-dot"></span>
+        <span>{{ section.settings.badge }}</span>
+      </div>
+    {%- endif -%}
+
+    <h2 class="reviews-main-heading">
+      {{ section.settings.heading | default: 'Loved by shoppers worldwide' }}
+    </h2>
+
+    {%- if section.settings.subheading != blank -%}
+      <p class="reviews-sub-heading">
+        {{ section.settings.subheading | default: 'Real orders. Real results. The reason people come back.' }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <!-- Marquee Rows Container -->
+  <div class="reviews-marquee-wrapper" style="--marquee-speed: {{ section.settings.scroll_speed | default: 35 }}s;">
+    <!-- Row 1: Forward Track -->
+    <div class="marquee-row">
+      <div class="marquee-track">
+        <!-- Group A -->
+        <div class="marquee-group">
+          {%- for block in section.blocks -%}
+            {%- assign mod_idx = forloop.index0 | modulo: 8 | plus: 1 -%}
+            {%- if section.settings.enable_dual_row == false or forloop.index0 < 4 or section.blocks.size <= 4 -%}
+              <div class="review-marquee-card" {{ block.shopify_attributes }}>
+                <div>
+                  <div class="review-card-stars">★★★★★</div>
+                  <p class="review-card-text">"{{ block.settings.review_text }}"</p>
+                </div>
+                <div class="review-card-footer">
+                  <div class="review-avatar-circle avatar-theme-{{ mod_idx }}">
+                    {{ block.settings.author_initials | default: 'VB' }}
+                  </div>
+                  <div class="review-author-info">
+                    <h4 class="review-author-name">{{ block.settings.author_name }}</h4>
+                    <span class="review-buyer-badge">Verified buyer</span>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <!-- Group B (Duplicate for seamless infinite loop) -->
+        <div class="marquee-group" aria-hidden="true">
+          {%- for block in section.blocks -%}
+            {%- assign mod_idx = forloop.index0 | modulo: 8 | plus: 1 -%}
+            {%- if section.settings.enable_dual_row == false or forloop.index0 < 4 or section.blocks.size <= 4 -%}
+              <div class="review-marquee-card">
+                <div>
+                  <div class="review-card-stars">★★★★★</div>
+                  <p class="review-card-text">"{{ block.settings.review_text }}"</p>
+                </div>
+                <div class="review-card-footer">
+                  <div class="review-avatar-circle avatar-theme-{{ mod_idx }}">
+                    {{ block.settings.author_initials | default: 'VB' }}
+                  </div>
+                  <div class="review-author-info">
+                    <h4 class="review-author-name">{{ block.settings.author_name }}</h4>
+                    <span class="review-buyer-badge">Verified buyer</span>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Reverse Track (if 2 rows enabled) -->
+    {%- if section.settings.enable_dual_row and section.blocks.size > 4 -%}
+      <div class="marquee-row">
+        <div class="marquee-track marquee-track--reverse">
+          <!-- Group A -->
+          <div class="marquee-group">
+            {%- for block in section.blocks offset: 4 -%}
+              {%- assign mod_idx = forloop.index | modulo: 8 | plus: 1 -%}
+              <div class="review-marquee-card" {{ block.shopify_attributes }}>
+                <div>
+                  <div class="review-card-stars">★★★★★</div>
+                  <p class="review-card-text">"{{ block.settings.review_text }}"</p>
+                </div>
+                <div class="review-card-footer">
+                  <div class="review-avatar-circle avatar-theme-{{ mod_idx }}">
+                    {{ block.settings.author_initials | default: 'VB' }}
+                  </div>
+                  <div class="review-author-info">
+                    <h4 class="review-author-name">{{ block.settings.author_name }}</h4>
+                    <span class="review-buyer-badge">Verified buyer</span>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <!-- Group B (Duplicate for seamless loop) -->
+          <div class="marquee-group" aria-hidden="true">
+            {%- for block in section.blocks offset: 4 -%}
+              {%- assign mod_idx = forloop.index | modulo: 8 | plus: 1 -%}
+              <div class="review-marquee-card">
+                <div>
+                  <div class="review-card-stars">★★★★★</div>
+                  <p class="review-card-text">"{{ block.settings.review_text }}"</p>
+                </div>
+                <div class="review-card-footer">
+                  <div class="review-avatar-circle avatar-theme-{{ mod_idx }}">
+                    {{ block.settings.author_initials | default: 'VB' }}
+                  </div>
+                  <div class="review-author-info">
+                    <h4 class="review-author-name">{{ block.settings.author_name }}</h4>
+                    <span class="review-buyer-badge">Verified buyer</span>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials Loop",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0a0e1a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Eyebrow Badge",
+      "default": "✦ VERIFIED REVIEWS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by shoppers worldwide"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Real orders. Real results. The reason people come back."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dual_row",
+      "label": "Enable Dual Row Marquee",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_fade",
+      "label": "Enable Edge Fade Mask",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on Hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "min": 15,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "label": "Marquee Speed (Lower = Faster)",
+      "default": 35
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review_item",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Arrived fast and actually works as described. Finally a store that isn't just another random ad."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Maya L."
+        },
+        {
+          "type": "text",
+          "id": "author_initials",
+          "label": "Author Initials (Avatar)",
+          "default": "ML"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Loop",
+      "blocks": [
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Arrived fast and actually works as described. Finally a store that isn't just another random ad.",
+            "author_name": "Maya L.",
+            "author_initials": "ML"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "The kids' stuff was a hit, and checkout was painless. Already ordered again.",
+            "author_name": "Daniel K.",
+            "author_initials": "DK"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Good prices, and the 14-day returns made me comfortable trying something new.",
+            "author_name": "Priya S.",
+            "author_initials": "PS"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Exactly the kind of trending find I keep seeing — except here it was in stock and shipped.",
+            "author_name": "James R.",
+            "author_initials": "JR"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "The pet plug actually quieted our evenings. I'll be back for the rest of the house.",
+            "author_name": "Sofia R.",
+            "author_initials": "SR"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Clean checkout, honest prices, and it showed up when they said it would. That's rare lately.",
+            "author_name": "Ben W.",
+            "author_initials": "BW"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "Bought it as a gift. It arrived fast and looked even better than the photos.",
+            "author_name": "Aisha M.",
+            "author_initials": "AM"
+          }
+        },
+        {
+          "type": "review_item",
+          "settings": {
+            "review_text": "The Cinema Immersion Backlights sync seamlessly with my TV. Movies and gaming feel incredible.",
+            "author_name": "Marcus K.",
+            "author_initials": "MK"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
